@@ -60,6 +60,9 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 .ai p .sl8{flex:none;width:46px;height:32px;border-color:var(--no);background:none;color:var(--no)}
 .ai>span{display:block;width:100px;margin:3px 0 3px auto;text-align:center;font-size:12px;line-height:1.3;color:var(--mu)}
 .ai p .is{flex:1;display:flex;align-items:center;gap:5px;height:34px;border:0;background:none;text-align:left}.ai p .is b{flex:0 1 auto}
+.ai p .dz8{flex:none;width:68px;height:32px;background:none}
+/* Ajandada isim düzenleme */
+.ai .if{display:flex;gap:6px}.ai .if input{flex:1;min-width:0;font-weight:600}.ai .if button{flex:none;width:auto;padding:0 11px}.ai .if .kd{background:#ea580c;border-color:#ea580c;color:#fff}
 .ai p .is i{flex:none;color:#ea580c;font-size:12px;font-style:normal;font-weight:600}
 /* İşçinin aylık cetveli: tam ekran sayfa */
 .cv{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
@@ -102,7 +105,7 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 .pr .kb{flex:none;min-width:112px;height:41px;padding:0 10px;border:1px solid #ea580c;border-radius:10px;background:#ea580c;color:#fff;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
 .pr .kb.s{background:var(--okbg);border-color:transparent;color:var(--ok)}
 .pr .sb{flex:none;width:46px;height:41px;padding:0;border:1px solid var(--no);border-radius:10px;background:none;color:var(--no);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
-.pr .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pr .g>div{min-width:0}
+.pr .g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.pr .g>div{min-width:0;grid-column:span 2}.pr .g>div:nth-child(n+4){grid-column:span 3}
 .pr .g label{text-align:center;margin-top:8px}
 .pr .g input{height:41px;padding:0 4px;text-align:center}
 .pr .bx1{position:relative}.pr .bx1.e input{padding-right:20px}.pr .bx1 i{position:absolute;right:7px;top:0;line-height:41px;font-style:normal;font-size:13px;color:var(--mu);pointer-events:none}
@@ -126,7 +129,7 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 .ps button.on.dg::after{background:#fff}
 .ps button:focus-visible{outline:2px solid #1b2a5e;outline-offset:1px}
 @media (max-width:519px){
-.pr .g{grid-template-columns:1fr 1fr}
+.pr .g{grid-template-columns:1fr 1fr}.pr .g>div,.pr .g>div:nth-child(n+4){grid-column:auto}.pr .g>div:last-child{grid-column:1/-1}
 .pw.m .pr{position:relative;flex-direction:column}.pw.m .pr.ac{display:flex}
 .pw.m .pr .u{display:contents}.pw.m .pr .no1{display:none}
 .pw.m .pr .ad{order:1;flex:none;width:calc(100% - 52px);font-weight:600}
@@ -661,14 +664,14 @@ document.querySelectorAll('input,select').forEach(function(e){e.addEventListener
 document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
 // ===== Puantaj: her satır ayrı kaydedilir, localStorage 'dh_pnt' içinde durur =====
 (function(){
- var KEY='dh_pnt',MS=6,YV=3000,list=$('pl'),add=$('pa'),say=0,ac=null,ALAN=['ad','yv','gn','ms','av'];
+ var KEY='dh_pnt',MS=6,YV=3000,list=$('pl'),add=$('pa'),say=0,ac=null,ALAN=['ad','yv','gn','ms','av','as'];
  var oku=function(){try{var a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:[]}catch(e){return []}};
  var yaz=function(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){alert('Kaydedilemedi: telefonun depolama alanına yazılamıyor.');return false}};
  var para=function(x){return x.toLocaleString('tr-TR',{maximumFractionDigits:2})};
  // Tutarlar tam liraya yuvarlanır, kuruş yazılmaz (18.370 ₺)
  var lira=function(x){return Math.round(x+1e-6)},tl=function(x){return x.toLocaleString('tr-TR')+' ₺'};
- // Para kutuları (yevmiye, avans) yazarken noktalanır: 1.000 · 10.000 · 100.000; kayda noktasız sayı gider
- var PR={yv:1,av:1},rakam=function(s){return String(s).split(',')[0].replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,9)},
+ // Para kutuları (yevmiye, avans, asgari) yazarken noktalanır: 1.000 · 10.000 · 100.000; kayda noktasız sayı gider
+ var PR={yv:1,av:1,as:1},rakam=function(s){return String(s).split(',')[0].replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,9)},
   nokta=function(s){return s.replace(/\B(?=(\d{3})+$)/g,'.')};
  function sirala(){
   var ps=$('ps');ps.innerHTML='';if(!ac||ac.parentNode!==list)ac=list.children[0];
@@ -712,6 +715,8 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  window.pntTut=function(){ornekler().forEach(function(r){r.kaydet()})};
  window.pntPencere=pencere;
  window.pntSil=function(id){Array.prototype.slice.call(list.children).forEach(function(r){if(r.pid===id)r.sil()})};
+ // Ajandadan isim değiştirme
+ window.pntAd=function(id,ad){var r=Array.prototype.filter.call(list.children,function(x){return x.pid===id})[0];return !!r&&r.adKoy(ad)};
  window.pntEkle=function(ad){
   pntTut();
   var k={id:Date.now()+'-'+(say++),ad:ad,yv:String(YV),gn:'',ms:'',av:''},a=oku();a.push(k);if(!yaz(a))return;
@@ -721,7 +726,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  function satir(k,ornek){
   var id=k?k.id:Date.now()+'-'+(say++),kayitli=!!k,dok=false,r=document.createElement('div');r.className='card pr';
   r.innerHTML='<div class="u"><span class="no1"></span><input class="ad" type="text" placeholder="İsim" aria-label="İsim" autocomplete="off" maxlength="40"><button type="button" class="kb"></button><button type="button" class="sb" aria-label="Satırı sil">Sil</button></div>'
-   +'<div class="g">'+[['yv','Yevmiye','₺'],['gn','Gün',''],['ms','Mesai (saat)',''],['av','Avans','₺']].map(function(x){
+   +'<div class="g">'+[['yv','Yevmiye','₺'],['gn','Gün',''],['ms','Mesai (saat)',''],['av','Avans','₺'],['as','Asgari','₺']].map(function(x){
     if(x[0]==='ms'||x[0]==='gn')return '<div><label>'+x[1]+'</label><div class="mz"><button type="button" class="'+x[0]+'e" aria-label="'+x[1]+' azalt">−</button><input class="'+x[0]+'" type="number" inputmode="decimal" min="0" placeholder="0" aria-label="'+x[1]+'"><button type="button" class="'+x[0]+'a" aria-label="'+x[1]+' artır">+</button></div></div>';
     return '<div><label>'+x[1]+'</label><div class="bx1'+(x[2]?' e':'')+'"><input class="'+x[0]+'" '+(PR[x[0]]?'type="text" inputmode="numeric" autocomplete="off"':'type="number" inputmode="decimal" min="0"')+' placeholder="0" aria-label="'+x[1]+'">'+(x[2]?'<i>'+x[2]+'</i>':'')+'</div></div>'}).join('')
    +'</div><div class="al"><span></span><div><em>Alacak</em><b></b></div></div>';
@@ -729,11 +734,11 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
   var al1=function(c){return PR[c]?rakam(q(c).value):q(c).value.trim()};
   var ver=function(c,v){v=v||'';q(c).value=PR[c]&&v?nokta(String(Math.round(+v)||'')):v;if(PR[c])boy(q(c))};
   var boy=function(e){e.style.fontSize=e.value.length>7?'13px':''};
-  // Hakediş = yevmiye × (gün + mesai saati / 6); alacak = hakediş − avans
+  // Hakediş = yevmiye × (gün + mesai saati / 6); alacak = hakediş − avans − asgari (elle yazılan asgari ücret ödemesi)
   var hesap=function(){
-   var y=+al1('yv')||0,g=+q('gn').value||0,m=+q('ms').value||0,av=+al1('av')||0,gt=lira(y*g),mt=lira(y*m/MS),hk=gt+mt,t=hk-av; // kalemler tek tek yuvarlanır ki toplam elle de tutsun
+   var y=+al1('yv')||0,g=+q('gn').value||0,m=+q('ms').value||0,av=+al1('av')||0,as=+al1('as')||0,gt=lira(y*g),mt=lira(y*m/MS),hk=gt+mt,t=hk-av-as; // kalemler tek tek yuvarlanır ki toplam elle de tutsun
    al.querySelector('b').textContent=tl(t);
-   al.querySelector('span').innerHTML=para(g)+' gün = '+tl(gt)+'<br>'+para(m)+' saat mesai = '+tl(mt)+'<br>Hakediş '+tl(hk)+'<br>Avans '+tl(av);
+   al.querySelector('span').innerHTML=para(g)+' gün = '+tl(gt)+'<br>'+para(m)+' saat mesai = '+tl(mt)+'<br>Hakediş '+tl(hk)+'<br>Avans '+tl(av)+'<br>Asgari '+tl(as);
    al.classList.toggle('eksi',t<0);q('mse').disabled=m<=0;q('gne').disabled=g<=0};
   [['ms','e',-1],['ms','a',1],['gn','e',-1],['gn','a',1]].forEach(function(x){q(x[0]+x[1]).onclick=function(){var i=q(x[0]);i.value=Math.max(0,(+i.value||0)+x[2])||'';i.dispatchEvent(new Event('input',{bubbles:true}))}});
   var durum=function(s){kb.textContent=s?'Kaydedildi ✓':'Kaydet';kb.classList.toggle('s',s)};
@@ -750,6 +755,10 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
   r.pid=id;r.sil=function(){sil()};
   r.degisti=function(){return dok};
   r.kaydet=function(){kb.onclick();return !dok};
+  r.adKoy=function(ad){
+   if(!kayitli){q('ad').value=ad;kb.onclick();return kayitli}
+   var a=oku();a.forEach(function(x){if(x.id===id)x.ad=ad});if(!yaz(a))return false;
+   k.ad=ad;q('ad').value=ad;sirala();return true};
   r.geri=function(){
    if(!kayitli&&list.children.length>1){ac=r.previousElementSibling||r.nextElementSibling;r.remove();sirala();return}
    ALAN.forEach(function(c){ver(c,k?k[c]:c==='ad'?ornek:c==='yv'?YV:c==='gn'?1:'')});dok=false;hesap();durum(kayitli);sirala()};
@@ -767,8 +776,8 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
   };
   q('sb').onclick=function(){
    var ad=q('ad').value.trim();
-   if(!kayitli&&!['ad','ms','av'].some(function(c){return q(c).value})){sil();return}
-   pencere((ad||'Bu satır')+' silinsin mi?','Günü, mesaisi ve avansı da silinir. Bu işlem geri alınamaz.',[['sl','Evet, sil',sil]],'.vz');
+   if(!kayitli&&!['ad','ms','av','as'].some(function(c){return q(c).value})){sil();return}
+   pencere((ad||'Bu satır')+' silinsin mi?','Günü, mesaisi, avansı ve asgarisi de silinir. Bu işlem geri alınamaz.',[['sl','Evet, sil',sil]],'.vz');
   };
   list.appendChild(r);hesap();durum(kayitli);sirala();return r;
  }
@@ -860,12 +869,29 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    if(e.key==='Tab'){var i=Array.prototype.indexOf.call(bs,document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?2:1))%3].focus()}};
   goster();document.body.appendChild(u);bs[0].focus({preventScroll:true});
  }
+ // İsim değişince Puantaj'daki kayıt ve ajandanın bütün günleri aynı işçide kalır (kayıtlar isme değil işçi numarasına bağlı)
+ function isimDuzenle(c,id,ad){
+  var p=c.querySelector('p'),f=document.createElement('form');f.className='if';
+  f.innerHTML='<input type="text" aria-label="İşçinin ismi" autocomplete="off" maxlength="40"><button type="submit" class="kd">Kaydet</button><button type="button">Vazgeç</button>';
+  var i=f.querySelector('input'),kapat=function(){f.remove();p.style.display='';p.querySelector('.dz8').focus({preventScroll:true})};
+  i.value=ad;p.style.display='none';c.insertBefore(f,p);i.focus();i.select();
+  f.lastChild.onclick=kapat;f.onkeydown=function(e){if(e.key==='Escape')kapat()};
+  f.onsubmit=function(e){
+   e.preventDefault();var y=i.value.trim();if(!y){i.focus();return}
+   if(y===ad){kapat();return}
+   if(!pntAd(id,y))return;
+   var a=oku();for(var k in a)if(a[k][id])a[k][id].ad=y;koy(a);
+   if(tas[id])tas[id].ad=y;ciz()};
+ }
  function kart(id,ad,x,listede){
   var v={g:x&&x.g!==undefined?x.g:null,m:x&&x.m||0},c=document.createElement('div');c.className='card ai';
-  c.innerHTML='<p><button type="button" class="is"><b></b><i>Cetvel ›</i></button><button type="button" class="sl8">Sil</button></p><span>Mesai (saat)</span><div class="sr"><button type="button" class="yk">Yok</button><button type="button">Yarım</button><button type="button">Tam</button><button type="button">1,5</button><div class="ms"><button type="button">−</button><input type="number" inputmode="decimal" min="0" max="24" placeholder="0"><button type="button">+</button></div></div>';
+  c.innerHTML='<p><button type="button" class="is"><b></b><i>Cetvel ›</i></button><button type="button" class="dz8">Düzenle</button><button type="button" class="sl8">Sil</button></p><span>Mesai (saat)</span><div class="sr"><button type="button" class="yk">Yok</button><button type="button">Yarım</button><button type="button">Tam</button><button type="button">1,5</button><div class="ms"><button type="button">−</button><input type="number" inputmode="decimal" min="0" max="24" placeholder="0"><button type="button">+</button></div></div>';
   c.querySelector('b').textContent=ad;
   var bs=c.querySelectorAll('.sr button'),m=c.querySelector('input'),DG=[0,.5,1,1.5],sb=c.querySelector('.sl8');
   c.querySelector('.is').onclick=function(){cetvel(id,ad)};
+  // Puantaj'dan silinmiş işçinin adı değiştirilemez
+  var dz=c.querySelector('.dz8');dz.setAttribute('aria-label',ad+' ismini düzenle');
+  if(listede)dz.onclick=function(){isimDuzenle(c,id,ad)};else dz.remove();
   sb.setAttribute('aria-label',ad+' sil');sb.onclick=function(){sil(id,ad,listede)};
   bs[4].setAttribute('aria-label',ad+' mesai azalt');bs[5].setAttribute('aria-label',ad+' mesai artır');m.setAttribute('aria-label',ad+' mesai saati');
   var mes=function(yazma){if(!yazma)m.value=v.m||'';m.className=v.m?'va':'';bs[4].disabled=v.m<=0;bs[5].disabled=v.m>=24};
