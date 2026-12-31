@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>DonatıHesabım</title>
-<meta name="claude:search" content="Şantiye için donatı hesap uygulaması: eşdeğer donatı, kolon etriye aralığı, kiriş donatı yerleşimi, bindirme ve kenetlenme boyu, kolon pursantajı ve demir ağırlığı hesapları; ayrıca işçi puantajı ve günlük ajanda. Turuncu başlıklı, alt menülü bir telefon uygulaması görünümündedir. En altta Φ logosuna dönüşen hareketli bir imza vardır.">
+<meta name="claude:search" content="Şantiye için donatı hesap uygulaması: eşdeğer donatı, kolon etriye aralığı, bindirme ve kenetlenme boyu, kolon pursantajı, beton metrajı, kazı ve Df hesapları; ayrıca işçi puantajı ve günlük ajanda. Turuncu başlıklı, alt menülü bir telefon uygulaması görünümündedir. En altta Φ logosuna dönüşen hareketli bir imza vardır.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -33,17 +33,18 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 /* Logo: uygulama ikonunun kendisi, şeridin solunda üstten alta tam boy */
 .hd .logo{flex:none;width:58px;height:58px;display:block}
 .hd h1,.hd p{white-space:nowrap}.hd p{font-size:min(12.5px,3.2vw)}
-/* Şeridin sağındaki Puantaj sekmesi: soldaki logonun eşi (58x58, aynı lacivert zemin), beyaz simge ve yazı */
+/* Şeridin sağındaki bölüm düğmeleri (Usta/Kalfa, Mühendis): soldaki logonun eşi (58x58, aynı lacivert zemin), beyaz simge ve yazı */
 .hd .pt{flex:none;margin:0 -14px 0 auto;padding:0;width:58px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:#1f2937;color:#fff;font-size:12px;font-weight:700;line-height:1.1;font-family:inherit;cursor:pointer}
 .hd .pt .ic{display:flex;color:#fff;transition:transform .12s}
 .hd .pt.on .ic{color:#ef4444}
 .hd .pt:active .ic{transform:scale(.9)}
 .hd .pt:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .hd .pt svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-/* Ajanda butonu, Puantaj'ın solunda; iki buton sığsın diye başlık yazısı dar ekranda küçülür */
-.hd{gap:10px}.hd .aj{margin:0 0 0 auto}.hd .aj+.pt{margin-left:-9px}
+/* İki buton sığsın diye başlık yazısı dar ekranda küçülür */
+.hd{gap:10px}.hd .aj{margin:0 0 0 auto}.hd .aj+.pt{margin-left:-9px}.hd .pt{font-size:11px;letter-spacing:-.2px;white-space:nowrap}
 .hd h1{font-size:min(21px,4.9vw)}.hd p{font-size:min(12.5px,2.75vw)}
 @media (max-width:374px){.hd{gap:7px}.hd .aj+.pt{margin-left:-6px}.hd .pt{width:50px;font-size:11px}.hd h1{font-size:4.6vw}.hd p{font-size:2.5vw}}
+@media (max-width:359px){.hd{gap:8px}.hd .pt{width:48px;font-size:9.2px}.hd .aj+.pt{margin-left:-7px}.hd h1{font-size:4.5vw}.hd p{font-size:2.5vw}}
 /* Ajanda */
 .at{display:flex;gap:6px;margin-bottom:8px}
 .at>button,.at .td{height:46px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-family:inherit;cursor:pointer}
@@ -52,6 +53,15 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 .at .td>div{position:relative;flex:1.15 1 0;min-width:0;display:flex}.at .td button{flex:1 1 0;min-width:0;height:100%;padding:0;border:0;border-radius:9px;background:none;color:var(--mu);font-family:inherit;font-size:11.5px;line-height:1.25;white-space:nowrap;cursor:pointer}
 .at .td b{display:block;font-size:min(14px,3.75vw)}.at .td .on{background:#ea580c;color:#fff}
 .at .td input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.at .td input.hide{display:none}
+/* Yıl ve ay seçici: cetvelde ve Puantaj'da */
+.cv .ca .a9{flex:1;width:auto;gap:7px;color:var(--tx);font-size:17px;font-weight:700}.cv .ca .a9::after,.pr .ds::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid #ea580c;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cv .ca .a9[aria-expanded=true]::after,.pr .ds[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
+.sc{margin-bottom:12px;padding:6px 10px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.sc button{color:inherit;font-family:inherit;cursor:pointer}.sc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sc button:focus-visible{outline:2px solid #ea580c;outline-offset:-3px}
+.sc .yl{display:flex;align-items:center}.sc .yl b{flex:1;text-align:center;font-size:18px}.sc .yl button{border:0;background:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#ea580c}
+.sc .am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sc .am button{position:relative;height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:15px;font-weight:600}
+.sc .am .on{background:#ea580c;border-color:#ea580c;color:#fff}.sc .am .va::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:3px;background:var(--ok)}.sc .am .on.va::after{background:#fff}
+.at .td #as8 b{color:var(--tx)}.at .td #as8.on b{color:#fff}
 /* Ajandada tüm ay: işçi başına ay şeridi */
 .al8 .sy{padding:4px 12px 12px;border-bottom:1px solid var(--bd)}.al8 .sy:last-child{border-bottom:0}
 .al8 .sy button{border:0;font-family:inherit;cursor:pointer}.al8 .sy button:focus-visible{outline:2px solid #ea580c;outline-offset:2px}
@@ -132,6 +142,11 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 .pr .g label{text-align:center;margin-top:8px}
 .pr .g input{height:41px;padding:0 4px;text-align:center}
 .pr .bx1{position:relative}.pr .bx1.e input{padding-right:20px}.pr .bx1 i{position:absolute;right:7px;top:0;line-height:41px;font-style:normal;font-size:13px;color:var(--mu);pointer-events:none}
+/* Ajandadan al: o ayın gün ve mesaisini kutulara doldurur */
+.pr .dw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pr .dw .sc{flex:1 1 100%;min-width:0;margin:0}
+.pr .ds{flex:1 1 120px}.pr .da{flex:1.4 1 165px}
+.pr .da,.pr .ds{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:6px 8px;border:1px solid #ea580c;border-radius:10px;background:none;color:var(--tx);font-size:14px;font-weight:600;font-family:inherit;line-height:1.2;cursor:pointer}
+.pr .da svg{flex:none;width:20px;height:20px;fill:none;stroke:#ea580c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.pr .ds{border-color:var(--bd);background:var(--bg)}.pr .da:focus-visible,.pr .ds:focus-visible{outline:2px solid #1b2a5e;outline-offset:1px}
 .pr .al{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--okbg);color:var(--ok)}
 .pr .al.eksi{background:var(--nobg);color:var(--no)}
 .pr .al b{flex:none;font-size:20px;letter-spacing:-.3px;white-space:nowrap}
@@ -157,10 +172,12 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 .pw.m .pr .u{display:contents}.pw.m .pr .no1{display:none}
 .pw.m .pr .ad{order:1;flex:none;width:calc(100% - 52px);font-weight:600}
 .pw.m .pr .sb{position:absolute;top:11px;right:12px}
-.pw.m .pr .g{order:2;grid-template-columns:1fr 1fr}
+.pw.m .pr .g{order:2;grid-template-columns:1fr 1fr}.pw.m .pr .dw{order:2}.pw.m .sc .am button{padding:0;font-size:13.5px}
+
 .pw.m .pr .al{order:3;flex-direction:column;align-items:stretch;gap:6px}
 .pw.m .pr .kb{order:4;width:100%;margin-top:10px}
 }
+@media (max-width:359px){.pw.m .sc .am{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:800px){body{overflow-x:visible}.pw.m{margin-left:-116px}.pw.m .ps{width:108px}}
 /* "Kaydedilsin mi?" uyarısı */
 .uy{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45)}
@@ -171,16 +188,15 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 .uy button:focus-visible{outline:2px solid #1b2a5e;outline-offset:2px}
 .ekle{display:block;width:100%;padding:12px;border:1.5px dashed #ea580c;border-radius:12px;background:none;color:#ea580c;font-size:15.5px;font-weight:600;font-family:inherit;cursor:pointer}
 /* Alt menü (telefon uygulaması gibi, ekranın altında sabit) */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:560px;margin:0 auto;display:flex;padding:8px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.08)}
+.nv{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:560px;margin:0 auto;padding:8px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.08)}
+.tabs{display:flex}.tabs.hide{display:none}
 .tabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:0 1px;border:0;background:none;color:var(--mu);font-size:10.5px;font-weight:550;font-family:inherit;line-height:1.12;letter-spacing:-.1px;text-align:center;cursor:pointer}
 /* Seçili sekme: simgenin arkasında yumuşak turuncu hap, yazı koyu turuncu */
-.tabs .ic{display:flex;align-items:center;justify-content:center;width:48px;height:30px;border-radius:15px;transition:background .2s,transform .12s}
+.tabs .ic{display:flex;align-items:center;justify-content:center;width:min(48px,100%);height:30px;border-radius:15px;transition:background .2s,transform .12s}
 .tabs .lb{display:block;min-height:2.24em}
 .tabs button{position:relative}
 .tabs button.on{color:#ea580c;font-weight:700}
 .tabs button.on .ic{background:#ea580c;color:#fff;box-shadow:0 3px 10px rgba(234,88,12,.35)}
-/* Seçili sekmenin üstünde ince turuncu çizgi */
-.tabs button.on::before{content:"";position:absolute;top:-8px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:#ea580c}
 .tabs button:active .ic{transform:scale(.9)}
 .tabs svg{width:23px;height:23px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs svg .f{fill:currentColor;stroke:none}
@@ -206,6 +222,31 @@ input:focus,select:focus{border-color:var(--tx)}
 .sm{font-size:12px;color:var(--mu);margin-top:8px;line-height:1.5}
 .res+.sm{margin-top:10px}
 .hide{display:none}
+/* Beton: kat düğmeleri ve döküm listesi */
+.kt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.kt button{min-height:42px;max-width:100%;padding:6px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--mu);font-size:14px;font-weight:600;font-family:inherit;overflow-wrap:anywhere;cursor:pointer}
+.kt button.on{background:#ea580c;border-color:#ea580c;color:#fff}.kt .yn{border:1.5px dashed #ea580c;background:none;color:#ea580c}
+.kt button:focus-visible,.bt9:focus-visible,.kz button:focus-visible{outline:2px solid #1b2a5e;outline-offset:1px}
+#kzs .so9 td:last-child{color:#ea580c;font-weight:700}.kt.es button{flex:1 1 0;font-size:15px}#p10 .kt.es button{padding:6px 4px}#p10 #kz0{flex-grow:1.7}
+/* Genel Bilgiler özeti */
+#gns td:last-child{font-weight:700}#gns td span{white-space:nowrap}#gn2 tr:nth-child(2) td span{border-bottom:2px solid #dc2626;padding-bottom:1px}#gns td small{display:block;color:var(--mu);font-size:12px}
+/* Seçili katı sola/sağa taşıma */
+.ks{display:flex;gap:6px;margin-bottom:10px}.ks.hide{display:none}.ks button{flex:1 1 0;min-width:0;height:40px;padding:0 6px;border:1px solid var(--bd);border-radius:10px;background:none;color:#ea580c;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}.ks button:disabled{color:var(--mu);opacity:.45;cursor:default}.ks button:focus-visible{outline:2px solid #1b2a5e;outline-offset:1px}
+#bd9{color-scheme:light dark;display:block;width:100%;min-width:0;height:41px;font-family:inherit;-webkit-appearance:none;appearance:none}#bd9::-webkit-date-and-time-value{text-align:left}
+#kf{margin-bottom:10px}#kf input{height:44px}
+#p9 .ak{display:block;width:100%;min-height:48px;margin:12px 0 0;padding:8px 12px;border:0;border-radius:10px;background:#ea580c;color:#fff;font-size:16px;font-weight:700;font-family:inherit;overflow-wrap:anywhere;cursor:pointer}#p9 .ak:disabled{background:var(--bd);color:var(--mu);cursor:default}#p9 .ak:focus-visible{outline:2px solid #1b2a5e;outline-offset:1px}
+.dl>div{display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.dl>div>span{flex:1;min-width:0;font-size:14.5px;font-weight:600}.dl i{display:block;font-size:12.5px;font-weight:400;font-style:normal;color:var(--mu)}
+.dl b{flex:none;font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl .tp{border-bottom:0}.dl .tp b{font-size:18px;color:#ea580c}
+.dl .bs{justify-content:center;border:0;color:var(--mu);font-size:14px;text-align:center}
+.bt9{flex:none;min-width:46px;height:36px;padding:0 10px;border:1px solid var(--no);border-radius:10px;background:none;color:var(--no);font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer}
+.bh{margin:0;padding:11px 0 0;font-size:15.5px;font-weight:700}
+/* Kazı: kot kutuları, solda eksi/artı düğmesi */
+.kz{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.kz>div{min-width:0}
+.kb9{display:flex;gap:5px}.kb9 input{flex:1;min-width:0}
+.kb9 button{flex:none;width:42px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:#ea580c;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.ik{display:flex;gap:8px;margin-top:12px}.ik .bt9{height:auto}
 .sc{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 th{font-size:12px;color:var(--mu);font-weight:500}
@@ -338,15 +379,24 @@ function dhOk(dev,t){t=dhTok(t);if(!t)return false;try{
  document.getElementById('lki').onkeydown=function(e){if(e.key==='Enter')document.getElementById('lkb').click()};
 })();
 </script>
-<header class="hd"><img class="logo" src="icon-192.png" alt=""><div><h1>Donatı Hesabım</h1><p>Şantiye için hızlı donatı hesabı</p></div><button id="t8" class="pt aj" type="button"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5.5" y="3" width="15" height="18" rx="2.2"/><path d="M3 7.5h4.5M3 12h4.5M3 16.5h4.5M11 8h6M11 12h6M11 16h3.5"/></svg></span><span>Ajanda</span></button><button id="t7" class="pt" type="button"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.4l2.4 2.3 4.4-4.5"/></svg></span><span>Puantaj</span></button></header>
-<div class="tabs">
+<header class="hd"><img class="logo" src="icon-192.png" alt=""><div><h1>Donatı Hesabım</h1><p>Şantiye için hızlı donatı hesabı</p></div><button type="button" id="m1" class="pt aj on" aria-pressed="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 16v-2a7.5 7.5 0 0 1 15 0v2M2.5 16h19v2.8h-19zM9.8 6.8V12M14.2 6.8V12M9.8 6.6a2.2 2.2 0 0 1 4.4 0"/></svg></span><span>Usta/Kalfa</span></button><button type="button" id="m2" class="pt" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 3.5v17h17zM8 13v3.5h3.5zM4 8h2M4 12h1.5"/></svg></span><span>Mühendis</span></button></header>
+<nav class="nv">
+<!-- Kiriş sekmesi (t2) kullanıcının isteğiyle kaldırıldı; p2 ve c2() duruyor, geri getirmek için buraya t2 düğmesi eklemek yeter.
+Ağırlık (t3) de aynı şekilde kaldırıldı; p3 ve c3() duruyor. Geri getirmek için düğmeyi koyun, SY listesine 3 ekleyin:
+<button id="t3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5.5 20.5h13L16.6 9.5H7.4z"/><circle cx="12" cy="6" r="2.6"/></svg></span><span class="lb">Ağırlık</span></button> -->
+<div class="tabs" id="g1">
 <button id="t1" class="on"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8.5h15M15.5 5l3.5 3.5-3.5 3.5M20 15.5H5M8.5 12 5 15.5 8.5 19"/></svg></span><span class="lb">Eşdeğer</span></button>
 <button id="t5"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="1.5"/><path d="M7 6.5h10M7 10.5h10M7 14.5h10M7 18.5h10"/></svg></span><span class="lb">Kolon Etriye</span></button>
-<button id="t2"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><circle class="f" cx="7" cy="14.5" r="1.4"/><circle class="f" cx="12" cy="14.5" r="1.4"/><circle class="f" cx="17" cy="14.5" r="1.4"/><circle class="f" cx="7" cy="9.5" r="1.1"/><circle class="f" cx="17" cy="9.5" r="1.1"/></svg></span><span class="lb">Kiriş</span></button>
 <button id="t4"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2.5 9.5h13M8.5 14.5h13"/><path d="M8.5 6.5v11M15.5 6.5v11" stroke-dasharray="1.6 2.2"/></svg></span><span class="lb">Bindirme</span></button>
-<button id="t6"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle class="f" cx="8.5" cy="8.5" r="1.4"/><circle class="f" cx="15.5" cy="8.5" r="1.4"/><circle class="f" cx="8.5" cy="15.5" r="1.4"/><circle class="f" cx="15.5" cy="15.5" r="1.4"/><circle class="f" cx="12" cy="8.5" r="1.1"/><circle class="f" cx="12" cy="15.5" r="1.1"/></svg></span><span class="lb">Kolon Pursantaj</span></button>
-<button id="t3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5.5 20.5h13L16.6 9.5H7.4z"/><circle cx="12" cy="6" r="2.6"/></svg></span><span class="lb">Ağırlık</span></button>
+<button id="t8"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5.5" y="3" width="15" height="18" rx="2.2"/><path d="M3 7.5h4.5M3 12h4.5M3 16.5h4.5M11 8h6M11 12h6M11 16h3.5"/></svg></span><span class="lb">Ajanda</span></button>
+<button id="t7"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.4l2.4 2.3 4.4-4.5"/></svg></span><span class="lb">Puantaj</span></button>
+<button id="t9"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.8 20.5 7.4v9.2L12 21.2 3.5 16.6V7.4z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2"/></svg></span><span class="lb">Beton</span></button>
 </div>
+<div class="tabs hide" id="g2">
+<button id="t6"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle class="f" cx="8.5" cy="8.5" r="1.4"/><circle class="f" cx="15.5" cy="8.5" r="1.4"/><circle class="f" cx="8.5" cy="15.5" r="1.4"/><circle class="f" cx="15.5" cy="15.5" r="1.4"/><circle class="f" cx="12" cy="8.5" r="1.1"/><circle class="f" cx="12" cy="15.5" r="1.1"/></svg></span><span class="lb">Kolon Pursantaj</span></button>
+<button id="t10"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 6.5h4.5v11h11v-11H22"/><path d="M12 3.5v9.5M8.8 10 12 13.2 15.2 10"/></svg></span><span class="lb">Kazı ve Df</span></button>
+</div>
+</nav>
 
 <div id="p1">
 <div class="card">
@@ -418,15 +468,35 @@ function dhOk(dev,t){t=dhTok(t);if(!t)return false;try{
 <div id="p8" class="hide">
 <div class="at"><button type="button" id="ag" aria-label="Önceki gün">‹</button><div class="td"><div><button type="button" id="gs"></button><input type="date" id="ad8" aria-label="Tarih seç"></div><button type="button" id="as8"></button></div><button type="button" id="ai8" aria-label="Sonraki gün">›</button></div>
 <div id="ah" class="ah"></div><div id="al8" class="al8"></div><div id="ao" class="ao"></div>
-<button type="button" id="ae" class="ekle">+ İşçi ekle</button>
-<form id="ye" class="ye hide"><input id="yi" type="text" placeholder="İsim" aria-label="Yeni işçinin ismi" autocomplete="off" maxlength="40"><button type="submit">Ekle</button></form>
-<div class="sm">Günleri işaretlemek için isme, tüm ayda ise güne dokunun. Kaydet'e basınca bu telefonda saklanır. Ajandadaki isimler Puantaj'dan ayrıdır.</div>
+<button type="button" id="ae" class="ekle">+ Çalışan ekle</button>
+<form id="ye" class="ye hide"><input id="yi" type="text" placeholder="İsim" aria-label="Yeni çalışanın ismi" autocomplete="off" maxlength="40"><button type="submit">Ekle</button></form>
+<div class="sm">Günleri işaretlemek için isme, tüm ayda ise güne dokunun. Kaydet'e basınca bu telefonda saklanır. Ajandadaki isimler Puantaj'dan ayrıdır; Puantaj'daki "Ajandadan al" aynı isimli çalışanın günlerini getirir.</div>
 </div>
 <div id="p7" class="hide">
 <div id="pw" class="pw"><div id="ps" class="ps"></div><div class="pm"><div id="pl"></div>
 <button id="pa" class="ekle" type="button"></button></div></div>
 <div class="sm">6 saat mesai 1 (tam) yevmiyeye, 3 saat mesai 0,5 (yarım) yevmiyeye bedeldir.</div>
 <div class="sm">Kaydedilen satırlar bu telefonda saklanır; kaydedilmeyen değişiklikler uygulama kapanınca silinir.</div>
+</div>
+
+<div id="p9" class="hide">
+<div id="kt" class="kt"></div>
+<div id="ks" class="ks"><button type="button" id="k7">‹ Sola al</button><button type="button" id="k8">Sağa al ›</button></div>
+<form id="kf" class="ye hide"><input id="ka" type="text" aria-label="Yeni katın adı" autocomplete="off" maxlength="30"><button type="submit">Ekle</button></form>
+<div class="card">
+<label for="be">Yapı elemanı</label><select id="be"></select>
+<div id="bw9" class="hide"><label for="ba">Eleman adı</label><input id="ba" type="text" autocomplete="off" maxlength="60"></div>
+<div class="row"><div><label for="bm">Beton (m³)</label><input id="bm" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+<div><label for="bd9">Tarih</label><input id="bd9" type="date"></div></div>
+<button type="button" id="bk" class="ak"></button>
+</div>
+<div class="card"><p class="bh" id="bh9"></p><div id="bl" class="dl"></div></div>
+<div class="card"><p class="bh">Genel toplam</p><div id="bg"></div></div>
+<div class="sm">Eklediğiniz dökümler bu telefonda kendiliğinden saklanır. Toplamlar yazdığınız m³ değerlerinden hesaplanır.</div>
+</div>
+<div id="p10" class="hide">
+<div class="kt es"><button type="button" id="kz0" class="on" aria-pressed="true">Genel Bilgiler</button><button type="button" id="kz1" aria-pressed="false">Kazı</button><button type="button" id="kz2" aria-pressed="false">Df</button></div>
+<div id="gns"></div><div id="kzs" class="hide"></div><div id="dfs" class="hide"></div>
 </div>
 
 <svg class="sig" style="margin-top:14px" id="sig" viewBox="0 0 240 133" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hazırlayan Onur Dayı">
@@ -737,7 +807,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    +'<div class="g">'+[['yv','Yevmiye','₺'],['gn','Gün',''],['ms','Mesai (saat)',''],['av','Avans','₺'],['as','Asgari','₺']].map(function(x){
     if(x[0]==='ms'||x[0]==='gn')return '<div><label>'+x[1]+'</label><div class="mz"><button type="button" class="'+x[0]+'e" aria-label="'+x[1]+' azalt">−</button><input class="'+x[0]+'" type="number" inputmode="decimal" min="0" placeholder="0" aria-label="'+x[1]+'"><button type="button" class="'+x[0]+'a" aria-label="'+x[1]+' artır">+</button></div></div>';
     return '<div><label>'+x[1]+'</label><div class="bx1'+(x[2]?' e':'')+'"><input class="'+x[0]+'" '+(PR[x[0]]?'type="text" inputmode="numeric" autocomplete="off"':'type="number" inputmode="decimal" min="0"')+' placeholder="0" aria-label="'+x[1]+'">'+(x[2]?'<i>'+x[2]+'</i>':'')+'</div></div>'}).join('')
-   +'</div><div class="al"><span></span><div><em>Alacak</em><b></b></div></div>';
+   +'</div><div class="dw"><button type="button" class="ds" aria-expanded="false"></button><div class="sc hide"></div><button type="button" class="da"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V6.5A2.5 2.5 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v3M4 14.500v3A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500v-3M12 8v8M8.800 13l3.200 3.200 3.200-3.200"/></svg><span></span></button></div><div class="al"><span></span><div><em>Alacak</em><b></b></div></div>';
   var q=function(c){return r.querySelector('.'+c)},al=q('al'),kb=q('kb');
   var al1=function(c){return PR[c]?rakam(q(c).value):q(c).value.trim()};
   var ver=function(c,v){v=v||'';q(c).value=PR[c]&&v?nokta(String(Math.round(+v)||'')):v;if(PR[c])boy(q(c))};
@@ -759,6 +829,22 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
     while(i>0&&s.slice(i).replace(/\D/g,'').length<sag)i--;
     h.value=s;if(document.activeElement===h)h.setSelectionRange(i,i);boy(h)}
    dok=true;hesap();durum(false);sirala()});
+  // Gün ve mesai ajandadaki o ayın toplamıyla değişir (üstüne eklenmez); elle düzeltilebilir, Kaydet'e basınca yazılır
+  var da=q('da').lastChild,sure;
+  r.ayYaz=function(){clearTimeout(sure);da.textContent='Ajandadan al';q('ds').textContent=window.ajAy?ajAy():''};
+  q('da').onclick=function(){
+   var ad=q('ad').value.trim(),t=ajTop(id,ad),n=3000;r.ayYaz();
+   if(!ad)da.textContent='Önce ismi yazın';
+   else if(t.yok)da.textContent='Ajandada "'+ad+'" yok';
+   else if(t.cok)da.textContent='Ajandada birden çok "'+ad+'" var';
+   else if(!t.n)da.textContent=ajAy()+' ajandasında çalışma yok';
+   else{q('gn').value=t.g||'';q('ms').value=t.m||'';q('gn').dispatchEvent(new Event('input',{bubbles:true}));
+    // Ajandada elle yazılan çalışma saati yevmiyeye çevrilmez; kutulara girmediği söylenir
+    da.textContent='Alındı ✓ '+para(t.g)+' gün, '+para(t.m)+' saat mesai'+(t.s?'. Ayrıca '+para(t.s)+' çalışma saati var, eklenmedi':'');if(t.s)n=9000}
+   sure=setTimeout(r.ayYaz,n)};
+  // Ay düğmesi: yıl ve ay seçimi hemen altında açılır; seçince ay bütün satırlarda değişir, kutular Ajandadan al'a basınca dolar
+  q('ds').onclick=function(){ajSec(q('sc'),q('ds'),function(){return ajKim(id,q('ad').value.trim())})};
+  r.ayYaz();
   // Sekme değiştirirken sorulan uyarı bunları kullanır
   r.degisti=function(){return dok};
   r.kaydet=function(){kb.onclick();return !dok};
@@ -784,6 +870,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
   };
   list.appendChild(r);hesap();durum(kayitli);sirala();return r;
  }
+ window.pntAy=function(){Array.prototype.forEach.call(list.children,function(r){r.ayYaz()})};
  oku().forEach(function(k){satir(k)});
  // Hiç kayıt yoksa örnek satırla açılır
  if(!list.children.length)satir(null,'Ahmet');
@@ -794,6 +881,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
 (function(){
  var KEY='dh_ajd',KIS='dh_ajk',AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
   GN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],KG=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+ var bak=[new Date().getFullYear(),new Date().getMonth()];
  var gun,ayli=false,say=0,acikId=null,taslak=null; // taslak: açık işaretleme alanı {ad,degisti,kaydet}
  var al=function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
  var yaz=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Kaydedilemedi: telefonun depolama alanına yazılamıyor.');return false}};
@@ -812,6 +900,29 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  var kay=function(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)},gad=function(d){return d.getDate()+' '+AY[d.getMonth()]};
  var calis=function(x){return x&&(x.g||x.m||x.s)},yz=function(x){return x.toLocaleString('tr-TR',{maximumFractionDigits:2})};
  var acik=function(x){return [x.g===.5?'Yarım gün':x.g===1?'Tam gün':x.g?yz(x.g)+' gün':'',x.s?yz(x.s)+' saat':'',x.m?yz(x.m)+' saat mesai':''].filter(Boolean).join(' + ')};
+ // Puantaj'daki "Ajandadan al": en son bakılan ay (açılışta içinde bulunulan ay). İki liste ayrı olduğundan çalışan isminden bulunur;
+ // aynı isimden birkaç tane varsa yalnız kimliği de tutan alınır, yoksa hiçbiri
+ var bul=function(id,ad){var kc=function(x){return String(x).trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')},l=isciler().filter(function(x){return ad&&kc(x.ad)===kc(ad)}),e=l.filter(function(x){return x.id===id});return e.length?e:l};
+ window.ajKim=function(id,ad){var l=bul(id,ad);return l.length===1?l[0].id:''};
+ window.ajAy=function(){return AY[bak[1]]+' '+bak[0]};
+ window.ajTop=function(id,ad){
+  var l=bul(id,ad),a=oku(),on=bak[0]+'-'+iki(bak[1]+1)+'-',t={n:0,g:0,m:0,s:0,yok:!l.length,cok:l.length>1};
+  if(l.length===1)for(var k in a){var x=k.indexOf(on)===0&&a[k][l[0].id];if(x&&calis(x)){t.n++;t.g+=x.g||0;t.m+=x.m||0;t.s+=x.s||0}}
+  return t};
+ // Yıl ve ay seçimi: yıl oklarla, ay düğmeyle; yeşil nokta = o işçinin o ay çalışması var. Düğmeye yine basınca kapanır
+ function kapatSec(p,dg){p.classList.add('hide');dg.setAttribute('aria-expanded',false)}
+ function secici(p,dg,kim,yil,ay,sec){
+  if(!p.classList.contains('hide')){kapatSec(p,dg);return}
+  var y=yil,yon=function(o){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+o+'"/></svg>'};
+  p.innerHTML='<div class="yl"><button type="button" aria-label="Önceki yıl">'+yon('M14.5 5.5 8 12l6.5 6.5')+'</button><b aria-live="polite"></b><button type="button" aria-label="Sonraki yıl">'+yon('M9.5 5.5 16 12l-6.5 6.5')+'</button></div><div class="am"></div>';
+  var k=p.querySelector('.am'),ciz1=function(){
+   var a=oku(),id=kim();p.querySelector('.yl b').textContent=y;k.innerHTML='';
+   AY.forEach(function(x,i){var b=document.createElement('button'),on=y+'-'+iki(i+1)+'-',va=Object.keys(a).some(function(g){return g.indexOf(on)===0&&a[g][id]&&calis(a[g][id])}),se=y===yil&&i===ay;
+    b.type='button';b.textContent=x;b.className=(se?'on ':'')+(va?'va':'');b.setAttribute('aria-pressed',se);if(va)b.setAttribute('aria-label',x+', çalışma var');
+    b.onclick=function(){kapatSec(p,dg);sec(y,i);dg.focus({preventScroll:true})};k.appendChild(b)})};
+  [-1,1].forEach(function(n,i){p.querySelectorAll('.yl button')[i].onclick=function(){y+=n;ciz1()}});
+  ciz1();p.classList.remove('hide');dg.setAttribute('aria-expanded',true)}
+ window.ajSec=function(p,dg,kim){secici(p,dg,kim,bak[0],bak[1],function(y,m){bak=[y,m];pntAy()})};
  function hafta(){
   var a=oku(),h=$('ah'),bas=kay(gun,-((gun.getDay()+6)%7)),bu=an(new Date());h.innerHTML='';
   for(var i=0;i<7;i++)(function(d){
@@ -825,7 +936,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  function ciz(){
   var kutu=$('al8'),l=isciler();
   var se=function(e,ust,alt,on){e.innerHTML='<b>'+ust+'</b>'+alt;e.className=on?'on':'';e.setAttribute('aria-pressed',on)};
-  se($('gs'),gad(gun)+' '+gun.getFullYear(),GN[gun.getDay()],!ayli);se($('as8'),AY[gun.getMonth()]+' ayı','Tüm ay',ayli);
+  se($('gs'),gad(gun)+' '+gun.getFullYear(),GN[gun.getDay()],!ayli);se($('as8'),AY[gun.getMonth()]+' Ayı','Tüm ay',ayli);
   $('ad8').value=an(gun);$('ad8').classList.toggle('hide',ayli);$('ah').classList.toggle('hide',ayli);
   $('ag').setAttribute('aria-label',ayli?'Önceki ay':'Önceki gün');$('ai8').setAttribute('aria-label',ayli?'Sonraki ay':'Sonraki gün');
   kutu.innerHTML='';taslak=null;
@@ -837,7 +948,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    b.querySelector('b').textContent=k.ad;kutu.appendChild(b);
    b.onclick=function(){sor(function(){acikId=ac?null:k.id;ciz();odakla(k.id)})};
    b.kid=k.id;if(ac)kutu.appendChild(isaret(k))});
-  if(!l.length)kutu.innerHTML='<div class="sm" style="margin:0;padding:18px 14px;text-align:center;font-size:14px">Ajandada işçi yok. Aşağıdan ekleyin.</div>';
+  if(!l.length)kutu.innerHTML='<div class="sm" style="margin:0;padding:18px 14px;text-align:center;font-size:14px">Ajandada çalışan yok. Aşağıdan ekleyin.</div>';
   $('ao').classList.toggle('hide',!l.length);durum();
  }
  // Tüm ay: her işçinin toplamı ve günleri. Güne dokununca o gün seçilir, işaretleme alanı işçinin altında açılır; isme dokununca cetvel açılır
@@ -915,15 +1026,15 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    [['ev','Evet, kaydet',function(){if(taslak.kaydet())sonra()}],['ha','Hayır, kaydetme',function(){acikId=null;ciz();sonra()}]],'.ev');
  }
  window.ajSor=sor;
- function git(d){$('ad8').value=an(gun);sor(function(){gun=d;ciz()})}
+ function git(d){$('ad8').value=an(gun);sor(function(){gun=d;bak=[d.getFullYear(),d.getMonth()];ciz()})}
  // Aylık cetvel: ay özeti, takvim ve döküm (yalnız bakmak için); isim düzenleme ve silme de burada
  function sayfa(kisi){
   var id=kisi.id,yil=gun.getFullYear(),ay=gun.getMonth(),u=document.createElement('div');u.className='cv';
   var ok=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'};
   u.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="cvb"><div class="cb"><button type="button" class="ge" aria-label="Geri">'+ok('M19 12H5M11.5 5.5 5 12l6.5 6.5')+'</button><div class="bs8"><h2 id="cvb"></h2><p>Çalışma cetveli</p></div><button type="button" class="mt dz8">Düzenle</button><button type="button" class="mt sl8">Sil</button></div>'
    +'<form class="if hide"><input type="text" aria-label="İşçinin ismi" autocomplete="off" maxlength="40"><button type="submit" class="kd">Kaydet</button><button type="button" class="vz8">Vazgeç</button></form>'
-   +'<div class="ca"><button type="button" class="on8" aria-label="Önceki ay">'+ok('M14.5 5.5 8 12l6.5 6.5')+'</button><b aria-live="polite"></b><button type="button" class="so8" aria-label="Sonraki ay">'+ok('M9.5 5.5 16 12l-6.5 6.5')+'</button></div>'
-   +'<div class="oz"></div><div class="tk"></div><div class="dk"></div></div>';
+   +'<div class="ca"><button type="button" class="on8" aria-label="Önceki ay">'+ok('M14.5 5.5 8 12l6.5 6.5')+'</button><button type="button" class="a9" aria-expanded="false"></button><button type="button" class="so8" aria-label="Sonraki ay">'+ok('M9.5 5.5 16 12l-6.5 6.5')+'</button></div>'
+   +'<div class="sc hide"></div><div class="oz"></div><div class="tk"></div><div class="dk"></div></div>';
   var q=function(c){return u.querySelector(c)},f=q('.if');
   var goster=function(){
    var a=oku(),tk='',dk='',ks=0,gt=0,mt=0,st=0,son=new Date(yil,ay+1,0).getDate(),bu=an(new Date());
@@ -938,11 +1049,12 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
     ks++;gt+=x.g||0;mt+=x.m||0;st+=x.s||0;
     dk+='<div><span class="tr">'+gad(t)+'<i>'+GN[t.getDay()]+'</i></span><span class="ac">'+acik(x)+'</span><b class="ye8">'+de.join(' + ')+'</b></div>'}
    var top=yz(gt+mt/6);
-   q('.ca b').textContent=AY[ay]+' '+yil;
+   q('.a9').textContent=AY[ay]+' '+yil;bak=[yil,ay];
    q('.oz').innerHTML='<div><b>'+ks+'</b><span>Çalıştığı gün</span></div>'+(st?'<div><b>'+yz(st)+'</b><span>Saat</span></div>':'')+'<div><b>'+yz(mt)+'</b><span>Mesai saati</span></div><div><b>'+top+'</b><span>Yevmiye</span></div>';
    q('.tk').innerHTML=tk;
    q('.dk').innerHTML=dk?dk+'<div class="tp"><span>Toplam</span><b>'+[top!=='0'||!st?top+' yevmiye':'',st?yz(st)+' saat':''].filter(Boolean).join(' <small>ve</small> ')+'</b></div>':'<div class="bs">Bu ay çalışma yazılmadı</div>'};
-  var gec=function(n){var t=new Date(yil,ay+n,1);yil=t.getFullYear();ay=t.getMonth();goster()};
+  var gec=function(n){var t=new Date(yil,ay+n,1);yil=t.getFullYear();ay=t.getMonth();kapatSec(q('.sc'),q('.a9'));goster()};
+  q('.a9').onclick=function(){secici(q('.sc'),q('.a9'),function(){return id},yil,ay,function(y,m){yil=y;ay=m;goster()})};
   q('.on8').onclick=function(){gec(-1)};q('.so8').onclick=function(){gec(1)};
   // Telefonun geri tuşu uygulamadan çıkmasın, bu sayfayı kapatsın
   var kapat=function(){window.removeEventListener('popstate',kapat);u.remove();ciz()},geri=function(){history.back()};
@@ -981,10 +1093,194 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    var l=isciler();l.push({id:'a'+Date.now()+'-'+(say++),ad:ad});if(!yaz(KIS,l))return;
    $('yi').value='';form(false);ciz()})};
  // Sekme her açılışta bugünü gösterir
- window.ajAc=function(){form(false);ayli=false;gun=kay(new Date(),0);ciz()};
+ window.ajAc=function(){form(false);ayli=false;gun=kay(new Date(),0);bak=[gun.getFullYear(),gun.getMonth()];ciz()};
 })();
-function tab(a){if(a===8)ajAc();for(var i=1;i<=8;i++){$('p'+i).classList.toggle('hide',i!==a);$('t'+i).classList.toggle('on',i===a)}window.scrollTo(0,0)}
-for(var i=1;i<=8;i++)(function(k){$('t'+k).onclick=function(){var git=function(){tab(k)};if(k!==7&&!$('p7').classList.contains('hide'))pntSor(git);else if(!$('p8').classList.contains('hide'))ajSor(git);else git()}})(i);
+// Virgüllü/noktalı yazılan sayı; boş veya geçersizse NaN
+var sayi=function(t){t=String(t).trim().replace(/\s/g,'').replace('−','-').replace(',','.');return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?+t:NaN};
+var yz2=function(x){return (Math.round((x+(x<0?-1e-9:1e-9))*100)/100+0).toLocaleString('tr-TR',{maximumFractionDigits:2})};
+// ===== Beton: kat kat dökülen beton, localStorage 'dh_btn' = [{ad,l:[{t,v,d,ad}]}]; v m³, d döküm tarihi "2027-01-01", ad yalnız elle yazılan elemanda (t 'elle') =====
+(function(){
+ var KEY='dh_btn',sec=0;
+ // Ölçüler yalnız ilk denemelerde ölçüyle eklenmiş kayıtları ({t,o,n}) göstermek için duruyor: [yazı, birim, metreye çeviren katsayı]
+ var T={
+  grobeton:['Grobeton',[['En','m',1],['Boy','m',1],['Kalınlık','cm',.01]]],
+  temel:['Temel',[['En','m',1],['Boy','m',1],['Yükseklik','cm',.01]]],
+  kolon:['Kolon',[['En','cm',.01],['Boy','cm',.01],['Yükseklik','m',1]]],
+  perde:['Perde',[['Kalınlık','cm',.01],['Uzunluk','m',1],['Yükseklik','m',1]]],
+  kiris:['Kiriş',[['Genişlik','cm',.01],['Yükseklik','cm',.01],['Uzunluk','m',1]],''],
+  doseme:['Tabliye',[['En','m',1],['Boy','m',1],['Kalınlık','cm',.01]]],
+  diger:['Diğer (m³ olarak)',[['Hacim','m³',1]]]};
+ // Temelde ve öbür katlarda seçilebilen elemanlar; hepsinde en sonda elle yazma var
+ var temelMi=function(ad){return ad.trim().toLocaleLowerCase('tr-TR').indexOf('temel')===0},
+  SE=function(ad){return temelMi(ad)?['grobeton','temel','elle']:['kolon','perde','kolon+perde','doseme','kolon+doseme','elle']},
+  adi=function(k){return k==='elle'?'+ Elle eleman yaz':k.split('+').map(function(t){return T[t][0]}).join(' + ')},
+  isim=function(x){return x.t==='elle'?x.ad:adi(x.t)};
+ var oku=function(){try{var a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a)&&a.length)return a}catch(e){}
+  return ['Temel','Zemin kat','1. kat'].map(function(x){return {ad:x,l:[]}})};
+ var yaz=function(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){alert('Kaydedilemedi: telefonun depolama alanına yazılamıyor.');return false}};
+ var hac=function(x){return x.v!==undefined?x.v:T[x.t][1].reduce(function(v,o,i){return v*x.o[i]*o[2]},1)*x.n};
+ var top=function(l){return l.reduce(function(v,x){return v+hac(x)},0)},m3=function(x){return yz2(x)+' m³'};
+ var ek=function(p,tag,yazi,sinif){var e=document.createElement(tag);if(sinif)e.className=sinif;if(yazi!==undefined)e.textContent=yazi;p.appendChild(e);return e};
+ // Formdaki eleman; isim veya m³ eksikse null
+ function form(){
+  var t=$('be').value,v=sayi($('bm').value),ad=$('ba').value.trim();
+  if(!(v>0)||!$('bd9').value||t==='elle'&&!ad)return null;
+  var x={t:t,v:v,d:$('bd9').value};if(t==='elle')x.ad=ad;return x}
+ var trh=function(k){var p=k.split('-');return +p[2]+' '+['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][p[1]-1]+' '+p[0]};
+ // Sekme her açılışta bugünün tarihiyle gelir; ekledikten sonra seçilen tarih kalır
+ window.btAc=function(){var t=new Date(),i=function(x){return (x<10?'0':'')+x};$('bd9').value=t.getFullYear()+'-'+i(t.getMonth()+1)+'-'+i(t.getDate());canli()};
+ function canli(){$('bw9').classList.toggle('hide',$('be').value!=='elle');$('bk').disabled=!form()}
+ // Seçili kata göre eleman listesi
+ var liste='';
+ function secenek(ad){
+  var l=SE(ad),e=$('be'),v=e.value;if(liste===l.join())return;
+  liste=l.join();e.innerHTML='';l.forEach(function(k){ek(e,'option',adi(k)).value=k});e.value=l.indexOf(v)<0?l[0]:v;canli()}
+ function ciz(){
+  var a=oku(),k;if(sec>=a.length)sec=a.length-1;k=a[sec];
+  $('kt').innerHTML='';
+  a.forEach(function(x,i){var b=ek($('kt'),'button',x.ad,i===sec?'on':'');b.type='button';b.setAttribute('aria-pressed',i===sec);b.onclick=function(){sec=i;ciz()}});
+  var y=ek($('kt'),'button','+ Kat ekle','yn');y.type='button';y.onclick=function(){
+   // Sıradaki kat adı önerilir, elle değiştirilebilir
+   var n=0;a.forEach(function(x){var s=/^(\d+)\. kat$/i.exec(x.ad);if(s)n=Math.max(n,+s[1])});
+   $('ka').value=(n+1)+'. kat';$('kf').classList.remove('hide');$('ka').focus();$('ka').select()};
+  secenek(k.ad);$('ks').classList.toggle('hide',a.length<2);$('k7').disabled=sec===0;$('k8').disabled=sec===a.length-1;
+  $('k7').setAttribute('aria-label',k.ad+' sola al');$('k8').setAttribute('aria-label',k.ad+' sağa al');
+  $('bk').textContent=k.ad+' için ekle';$('bh9').textContent=k.ad;
+  var l=$('bl');l.innerHTML='';
+  k.l.forEach(function(x,i){
+   var d=ek(l,'div'),s=ek(d,'span',isim(x)+(x.n>1?' × '+x.n:''));
+   if(x.d)ek(s,'i',trh(x.d));
+   if(x.o)ek(s,'i',T[x.t][1].map(function(o,j){return yz2(x.o[j])+' '+o[1]}).join(' × '));ek(d,'b',m3(hac(x)));
+   var b=ek(d,'button','Sil','bt9');b.type='button';b.setAttribute('aria-label',isim(x)+' sil');
+   b.onclick=function(){pntPencere(isim(x)+' silinsin mi?',k.ad+' dökümünden '+m3(hac(x))+' düşülür.',[['sl','Evet, sil',function(){k.l.splice(i,1);if(yaz(a))ciz()}]],'.vz')}});
+  if(!k.l.length)ek(l,'div','Bu kata henüz beton eklenmedi','bs');
+  else{var t=ek(l,'div',undefined,'tp');ek(t,'span','Kat toplamı');ek(t,'b',m3(top(k.l)))}
+  if(a.length>1){var s1=ek(l,'button','Bu katı sil','bt9');s1.type='button';s1.style.margin='4px 0 0';
+   s1.onclick=function(){pntPencere(k.ad+' silinsin mi?','Bu kata eklenen bütün beton da silinir. Bu işlem geri alınamaz.',[['sl','Evet, sil',function(){a.splice(sec,1);sec=Math.max(0,sec-1);if(yaz(a))ciz()}]],'.vz')}}
+  // Genel toplam: kat kat ve eleman eleman
+  var g=$('bg'),el={},sira=[],hep=0;g.innerHTML='';
+  a.forEach(function(x){x.l.forEach(function(y){var n=isim(y);if(!(n in el)){el[n]=0;sira.push(n)}el[n]+=hac(y)});hep+=top(x.l)});
+  var r=ek(g,'div',undefined,'res'+(hep?' ok':''));ek(r,'span','Dökülen beton','bl');ek(r,'span',m3(hep),'bn');
+  if(!hep)return;
+  [['Kat',a.filter(function(x){return x.l.length}).map(function(x){return [x.ad,top(x.l)]})],
+   ['Yapı elemanı',sira.map(function(n){return [n,el[n]]})]].forEach(function(x){
+   var tb=ek(g,'table'),h=ek(tb,'tr');ek(h,'th',x[0]);ek(h,'th','m³');
+   x[1].forEach(function(y){var q=ek(tb,'tr');ek(q,'td',y[0]);ek(q,'td',yz2(y[1]))})});
+ }
+ $('be').onchange=function(){canli();if(this.value==='elle')$('ba').focus()};$('ba').oninput=$('bm').oninput=$('bd9').oninput=$('bd9').onchange=canli;
+ $('ba').onkeydown=$('bm').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(form())$('bk').click();else $(this.id==='ba'?'bm':'ba').focus()}};
+ [['k7',-1],['k8',1]].forEach(function(x){$(x[0]).onclick=function(){
+  var a=oku(),y=sec+x[1];if(y<0||y>=a.length)return;
+  a.splice(y,0,a.splice(sec,1)[0]);if(!yaz(a))return;sec=y;ciz()}});
+ $('bk').onclick=function(){var x=form(),a=oku();if(!x)return;a[sec].l.push(x);if(!yaz(a))return;$('bm').value=$('ba').value='';canli();ciz()};
+ $('kf').onsubmit=function(e){e.preventDefault();var ad=$('ka').value.trim(),a=oku();if(!ad){$('ka').focus();return}
+  a.push({ad:ad,l:[]});if(!yaz(a))return;sec=a.length-1;$('kf').classList.add('hide');ciz()};
+ ciz();
+})();
+// ===== Kazı ve Df: aynı düzende iki ayrı bölüm. TZK'lar yalnız kazıda, Df en düşük kottan bulunur. Yazdıkça saklanır: kazı {tz:[...],ta,dn}, dn don için gömme (cm); Df {ta,oa,ey,ed}; ta temel alt kotu, oa oturum alanı (m²), ey/ed oturum alanındaki en yüksek ve en düşük kot =====
+var GN={};// son hesaplar, Genel Bilgiler buradan okur
+var isaret=function(e){var t=e.value.trim();e.value=/^[-−]/.test(t)?t.slice(1):'-'+t;e.focus();e.dispatchEvent(new Event('input'))};
+function kotSayfa(P,KEY,A){
+ var v={},kok=$(P),q=function(c){return kok.querySelector(c)};
+ try{v=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ if(A.oturum)delete v.tz;else{if(!Array.isArray(v.tz))v.tz=[];while(v.tz.length<4)v.tz.push('')}
+ // Oturum alanı kutuları: [kayıt adı, yazı]; kotlar Df'ye katılır, alan yalnız yazılıp saklanır
+ var OT=A.oturum?[['ey','En Yüksek Kot (m)'],['ed','En Düşük Kot (m)']]:[];
+ var EK='<div class="sm">Eksi kot için ± düğmesine dokunun.</div>';
+ kok.innerHTML='<div class="card">'+(A.oturum?'<label for="'+P+'oa">İnşaat Oturum Alanı (m²)</label><input id="'+P+'oa" type="text" inputmode="decimal" autocomplete="off"><div class="kz">'
+   +OT.map(function(o){return '<div><label for="'+P+o[0]+'">'+o[1]+'</label><div class="kb9"><button type="button" id="'+P+o[0]+'i" aria-label="'+o[1]+' işaretini değiştir">±</button><input id="'+P+o[0]+'" type="text" inputmode="decimal" autocomplete="off"></div></div>'}).join('')+'</div>'+EK:'<p class="bh">Kotlar (m)</p><div class="kz tz9"></div>'+EK
+  +'<div class="ik"><button type="button" class="ekle">+ TZK ekle</button><button type="button" class="bt9 ss9">Sonuncuyu sil</button></div>')
+  +'<label for="'+P+'ta">'+A.alt+'</label><div class="kb9"><button type="button" class="is9" aria-label="'+A.alt+' işaretini değiştir">±</button><input id="'+P+'ta" type="text" inputmode="decimal" autocomplete="off"></div>'
+  +(A.don?'<label for="'+P+'dn">Don tehlikesine karşı göm (cm)</label><input id="'+P+'dn" type="text" inputmode="decimal" autocomplete="off">':'')
+  +'</div>'
+  +'<div class="card"><p class="bh">'+A.baslik+'</p><div class="so9"></div></div><div class="sm">'+A.not+'</div>';
+ var ta=$(P+'ta');
+ function kutular(){
+  if(A.oturum)return;
+  q('.tz9').innerHTML='';
+  v.tz.forEach(function(x,i){var c=document.createElement('div'),id=P+'tz'+i;
+   c.innerHTML='<label for="'+id+'">TZK '+(i+1)+'</label><div class="kb9"><button type="button" aria-label="TZK '+(i+1)+' işaretini değiştir">±</button><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>';
+   var e=c.querySelector('input');e.value=x;e.oninput=function(){v.tz[i]=e.value;hesap()};c.querySelector('button').onclick=function(){isaret(e)};q('.tz9').appendChild(c)});
+  q('.ss9').classList.toggle('hide',v.tz.length<=4)}
+ function hesap(){
+  try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
+  var dolu=function(t){return String(t||'').trim()!==''},alt=sayi(v.ta||''),hata=dolu(v.ta)&&isNaN(alt),L=[],so=q('.so9');
+  if(!A.oturum)v.tz.forEach(function(x,i){if(!dolu(x))return;var k=sayi(x);if(isNaN(k))hata=true;else L.push(['TZK '+(i+1),k,k-alt])});
+  OT.forEach(function(o){if(!dolu(v[o[0]]))return;var k=sayi(v[o[0]]);if(isNaN(k))hata=true;else L.push([o[1].replace(' (m)',''),k,k-alt])});
+  var G=GN[P]={alt:alt,oa:sayi(v.oa||''),ey:sayi(v.ey||''),ed:sayi(v.ed||''),m:NaN,sn:NaN,hata:hata};
+  if(hata){so.innerHTML='<div class="res no">Kotlardan biri sayı değil, kontrol edin</div>';return}
+  // Don: temel altı en düşük TZK'dan en az don derinliği kadar aşağıda olmalı; yalnız TZK girilince de yazılır
+  var don='',dn=A.don?sayi(v.dn):0;
+  if(A.don&&L.length&&!(dn>0))don='<div class="res'+(dolu(v.dn)?' no':'')+'"><span class="bl">Don tehlikesine karşı kaç cm gömüleceğini girin</span></div>';
+  else if(A.don&&L.length){
+   var ed=Math.min.apply(null,L.map(function(x){return x[1]})),sn=ed-dn/100,az=alt>sn+1e-9;G.sn=sn;G.az=az;
+   don='<div class="res '+(az?'no':'ok')+'"><span class="bl">Don tehlikesine karşı temel alt kotu en az</span><span class="bn">'+yz2(sn)+' m</span><span class="bl">'+(az?'Yazdığınız kot yetersiz, temeli bu kota veya daha aşağıya indirin.':'Bu kot veya daha aşağısı olmalı.')+' En düşük TZK ('+yz2(ed)+') − '+yz2(dn)+' cm</span></div>'}
+  if(A.oturum&&G.ey<G.ed){G.hata=true;so.innerHTML='<div class="res no">En yüksek kot en düşük kottan küçük, kontrol edin</div>';return}
+  if(!L.length||isNaN(alt)||A.oturum&&!dolu(v.ed)){so.innerHTML='<div class="res"><span class="bl">'+(A.oturum?'En düşük kot':'TZK')+' ve temel alt kotunu girin</span></div>'+don;return}
+  var ters=L.some(function(x){return x[2]<=0}),m=A.sec.apply(null,L.map(function(x){return x[2]})),yer=L.filter(function(x){return Math.abs(x[2]-m)<1e-9}).map(function(x){return x[0]}).join(', ');
+  if(ters)G.hata=true;else{G.m=m;G.yer=yer}
+  so.innerHTML=(ters?'<div class="sm no">Temel alt kotu en az bir noktada zeminin altında değil. Kotları ve eksi işaretlerini kontrol edin.</div>':'')
+   +'<table><tr><th>Nokta</th><th>'+(A.oturum?'Kot':'TZK')+'</th><th>'+A.sutun+' (m)</th></tr>'+L.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+yz2(x[1])+'</td><td>'+yz2(x[2])+'</td></tr>'}).join('')+'</table>'
+   +(ters?'':'<div class="res ok"><span class="bl">'+A.sonuc+'</span><span class="bn">'+yz2(m)+' m</span><span class="bl">'+yer+'</span></div>')+don}
+ if(A.don){if(v.dn===undefined)v.dn=A.don;var de=$(P+'dn');de.value=v.dn;de.oninput=function(){v.dn=de.value;hesap()}}
+ if(A.oturum)[['oa']].concat(OT).forEach(function(o){var e=$(P+o[0]);e.value=v[o[0]]||'';e.oninput=function(){v[o[0]]=e.value;hesap()};if(o[1])$(P+o[0]+'i').onclick=function(){isaret(e)}});
+ ta.value=v.ta||'';ta.oninput=function(){v.ta=ta.value;hesap()};
+ q('.is9').onclick=function(){isaret(ta)};
+ if(!A.oturum){q('.ekle').onclick=function(){v.tz.push('');kutular();hesap();$(P+'tz'+(v.tz.length-1)).focus()};
+ q('.ss9').onclick=function(){
+  var sil=function(){v.tz.pop();kutular();hesap()},n=v.tz.length;
+  if(!String(v.tz[n-1]).trim()){sil();return}
+  pntPencere('TZK '+n+' silinsin mi?','Yazdığınız kot silinir.',[['sl','Evet, sil',sil]],'.vz')}}
+ kutular();hesap()}
+kotSayfa('kzs','dh_kaz',{alt:'Temel alt kotu (grobeton dahil)',baslik:'Kazı Derinliği',sutun:'Kazı',sec:Math.max,don:'30',
+ sonuc:'İksa ve şev için kazı derinliği (en büyük)',not:'Kazı derinliği = TZK − temel alt kotu (grobeton dahil). Grobetonun altında dolgu varsa onun alt kotunu yazın. Don kotu temelin kendi altı içindir, grobeton kalınlığı bu gömmeye sayılmaz. Gömme miktarı bölgeye göre değişir, zemin etüt raporundaki değeri yazın.'});
+kotSayfa('dfs','dh_kz',{oturum:1,alt:'Temel alt kotu (grobeton hariç)',baslik:'Df (Temel Gömülme Derinliği)',sutun:'Df',sec:Math.min,
+ sonuc:'Raporda yazılacak Df (en küçük)',not:'Df = en düşük kot − temel alt kotu. Grobeton hesaba girmez. Temelin yanındaki bitmiş zemin daha aşağıdaysa en düşük kota onu yazın.'});
+// Genel Bilgiler: Kazı ve Df sonuçlarının özeti. Burada yalnız Y.A.S. kotu yazılır, dh_gn {ya} içinde saklanır
+var TOZ=6.67;// bir toz yalıtımın yettiği alan (m²)
+$('gns').innerHTML='<div class="card"><p class="bh">Özet</p><div id="gn1"></div></div>'
+ +'<div class="card"><p class="bh">Kazı</p><div id="gn2"></div><label for="gnya">Y.A.S. kotu (m)</label><div class="kb9"><button type="button" id="gnyi" aria-label="Y.A.S. kotu işaretini değiştir">±</button><input id="gnya" type="text" inputmode="decimal" autocomplete="off"></div>'
+ +'<div class="sm">Y.A.S. = yeraltı su seviyesi. Raporda derinlik olarak verilmişse kota çevirin: zemin kotu − su derinliği.</div><div id="gn3"></div></div>'
+ +'<div class="sm">Diğer bilgiler Kazı ve Df bölümlerinden gelir. — olan yerler henüz girilmedi.</div>';
+// Sondaj sayısı: 300 m²'ye kadar 3, 300'ü geçince 4, sonra her 300 m²'de 1 fazla (tebliğ 7.2.2.2)
+function sondaj(a){return a>0?Math.max(3,2+Math.ceil(a/300-1e-9)):NaN}
+function genel(){
+ var k=GN.kzs,f=GN.dfs,yt=$('gnya').value.trim(),ya=sayi(yt),
+  s=function(ad,x,b,yer,alt){return '<tr><td>'+ad+(alt?'<small>'+alt+'</small>':'')+'</td><td>'+(isNaN(x)?'—':(yer&&yer.indexOf(',')<0?'<span>'+yz2(x)+' '+b+' ('+yer+')</span>':'<span>'+yz2(x)+' '+b+'</span>'+(yer?' ('+yer+')':'')))+'</td></tr>'},
+  no=function(t){return '<div class="res no">'+t+'</div>'},bl=function(t){return '<span class="bl">'+t+'</span>'},
+  // Y.A.S. ile en alttaki temel alt kotu karşılaştırılır; hatalı bölümün kotu alınmaz
+  T=[k,f].filter(function(x){return !x.hata&&!isNaN(x.alt)}).map(function(x){return x.alt}),t=Math.min.apply(null,T),y;
+ $('gn1').innerHTML='<table>'+s('En fazla kazı derinliği',k.m,'m',k.yer)+s('Df (temel gömülme derinliği)',f.m,'m',f.yer)
+  +s('Temel alt kotu üst sınırı',k.sn,'m','','Temel taban kotu, don derinliği dikkate alınarak bu kotta veya altında seçilmelidir')+'</table>'
+  +(k.hata?no('Kazı bölümündeki kotları kontrol edin'):k.az?no('Yazdığınız temel alt kotu ('+yz2(k.alt)+' m) don tehlikesine karşı yetersiz'):'')
+  +(f.hata?no('Df bölümündeki kotları kontrol edin'):'');
+ $('gn2').innerHTML='<table>'+s('İnşaat Oturum Alanı',f.oa,'m²')+s('Sondaj sayısı',sondaj(f.oa),'adet')+'</table>';
+ if(!yt)y='<div class="res">'+bl('Su yalıtımı için Y.A.S. kotunu girin')+'</div>';
+ else if(isNaN(ya))y=no('Y.A.S. kotu sayı değil, kontrol edin');
+ else if(!T.length)y='<div class="res">'+bl('Kazı veya Df bölümünde temel alt kotunu girin')+'</div>';
+ else if(t<ya-1e-9)y='<div class="res ok">Su yalıtımı membran ile yapılmalıdır</div>';
+ else{var n=f.oa/TOZ;
+  y='<div class="res ok">Kristalize toz yalıtım uygulaması yapılmalıdır'
+   +(n>0?'<span class="bn">'+Math.ceil(n-1e-9)+' adet</span>':bl('Adet için Df bölümünde İnşaat Oturum Alanını girin'))+'</div>'}
+ $('gn3').innerHTML=y}
+try{$('gnya').value=(JSON.parse(localStorage.getItem('dh_gn'))||{}).ya||''}catch(e){}
+$('gnya').oninput=function(){try{localStorage.setItem('dh_gn',JSON.stringify({ya:this.value}))}catch(e){}genel()};
+$('gnyi').onclick=function(){isaret($('gnya'))};
+genel();
+// Kazı ve Df sekmesinin içindeki üç bölüm
+['kz0','kz1','kz2'].forEach(function(b,n){$(b).onclick=function(){if(!n)genel();
+ ['kz0','kz1','kz2'].forEach(function(x,i){$(x).classList.toggle('on',i===n);$(x).setAttribute('aria-pressed',i===n);$(['gns','kzs','dfs'][i]).classList.toggle('hide',i!==n)})}});
+// Sekmeler: 1 Eşdeğer, 5 Kolon Etriye, 4 Bindirme, 8 Ajanda, 7 Puantaj, 9 Beton | 6 Kolon Pursantaj, 10 Kazı ve Df. 2 (Kiriş) ve 3 (Ağırlık) kapalı
+var SY=[1,4,5,6,7,8,9,10],bolum=function(k){return k===6||k===10?2:1},son={1:1,2:6};
+function tab(a){
+ if(a===8)ajAc();if(a===7)pntAy();if(a===9)btAc();var m=bolum(a);son[m]=a;
+ SY.forEach(function(i){$('p'+i).classList.toggle('hide',i!==a);$('t'+i).classList.toggle('on',i===a)});
+ [1,2].forEach(function(i){$('g'+i).classList.toggle('hide',i!==m);$('m'+i).classList.toggle('on',i===m);$('m'+i).setAttribute('aria-pressed',i===m)});
+ window.scrollTo(0,0)}
+// Puantaj veya Ajandada kaydedilmemiş değişiklik varsa önce sorar
+function gec(k){var git=function(){tab(k)};if(k!==7&&!$('p7').classList.contains('hide'))pntSor(git);else if(!$('p8').classList.contains('hide'))ajSor(git);else git()}
+SY.forEach(function(k){$('t'+k).onclick=function(){gec(k)}});
+[1,2].forEach(function(m){$('m'+m).onclick=function(){if(!$('m'+m).classList.contains('on'))gec(son[m])}});
 all();
 </script>
 <script>
