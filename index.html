@@ -35,7 +35,7 @@ body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-sy
 /* Logo: uygulama ikonunun kendisi, şeridin solunda üstten alta tam boy */
 .hd .logo{flex:none;width:58px;height:58px;display:block}
 .hd h1,.hd p{white-space:nowrap}.hd p{font-size:min(12.5px,3.2vw)}
-/* Şeridin sağındaki bölüm düğmeleri (Usta/Kalfa, Mühendis): soldaki logonun eşi (58x58, aynı lacivert zemin), beyaz simge ve yazı */
+/* Şeridin sağındaki bölüm düğmeleri (Kalfa, Mühendis): soldaki logonun eşi (58x58, aynı lacivert zemin), beyaz simge ve yazı */
 .hd .pt{flex:none;margin:0 -14px 0 auto;padding:0;width:58px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:#1f2937;color:#fff;font-size:12px;font-weight:700;line-height:1.1;font-family:inherit;cursor:pointer}
 .hd .pt .ic{display:flex;color:#fff;transition:transform .12s}
 .hd .pt.on .ic{color:#ef4444}
@@ -236,6 +236,10 @@ input:focus,select:focus{border-color:var(--tx)}
 .ks{display:flex;gap:6px;margin-bottom:10px}.ks.hide{display:none}.ks button{flex:1 1 0;min-width:0;height:40px;padding:0 6px;border:1px solid var(--bd);border-radius:10px;background:none;color:#ea580c;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}.ks button:disabled{color:var(--mu);opacity:.45;cursor:default}.ks button:focus-visible{outline:2px solid #1b2a5e;outline-offset:1px}
 #bd9{color-scheme:light dark;display:block;width:100%;min-width:0;height:41px;font-family:inherit;-webkit-appearance:none;appearance:none}#bd9::-webkit-date-and-time-value{text-align:left}
 #kf{margin-bottom:10px}#kf input{height:44px}
+/* İnşaat isimleri ve düğmeler tek satırda; sığmazsa düğmeler birlikte alta iner */
+/* Puantaj: inşaatlara göre küçük döküm */
+.pr .yr9{order:3;margin:10px 2px 0;font-size:12.5px;line-height:1.35;color:var(--mu)}.pr .yr9.hide{display:none}.yr9 p{margin:0 0 4px;font-weight:600}.yr9 div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.yr9 span{min-width:0;overflow-wrap:anywhere}.yr9 b{flex:none;color:var(--tx)}
+.kt.iw{margin:10px 0 0}.ig{display:contents}.ig button{font-size:15px}.kt.ia{flex:none;align-items:center;margin:0 0 0 auto}.ia .bt9{flex:none;min-height:42px;margin:0;padding:6px 12px;background:none;font-size:14px}.kt .dz9{border-color:#ea580c;color:#ea580c}.kt .sl9{color:#dc2626;border-color:#dc2626}.ia .yn{padding:6px 12px}.kt.ia.hide{display:none}.ye.sf{margin:10px 0 0}.ye.sf.hide{display:none}#bt8{overflow-wrap:anywhere}
 #p9 .ak{display:block;width:100%;min-height:48px;margin:12px 0 0;padding:8px 12px;border:0;border-radius:10px;background:#ea580c;color:#fff;font-size:16px;font-weight:700;font-family:inherit;overflow-wrap:anywhere;cursor:pointer}#p9 .ak:disabled{background:var(--bd);color:var(--mu);cursor:default}#p9 .ak:focus-visible{outline:2px solid #1b2a5e;outline-offset:1px}
 .dl>div{display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 0;border-bottom:1px solid var(--bd)}
 .dl>div>span{flex:1;min-width:0;font-size:14.5px;font-weight:600}.dl i{display:block;font-size:12.5px;font-weight:400;font-style:normal;color:var(--mu)}
@@ -381,7 +385,7 @@ function dhOk(dev,t){t=dhTok(t);if(!t)return false;try{
  document.getElementById('lki').onkeydown=function(e){if(e.key==='Enter')document.getElementById('lkb').click()};
 })();
 </script>
-<header class="hd"><img class="logo" src="icon-192.png" alt=""><div><h1>Donatı Hesabım</h1><p>Şantiye için hızlı donatı hesabı</p></div><button type="button" id="m1" class="pt aj on" aria-pressed="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 16v-2a7.5 7.5 0 0 1 15 0v2M2.5 16h19v2.8h-19zM9.8 6.8V12M14.2 6.8V12M9.8 6.6a2.2 2.2 0 0 1 4.4 0"/></svg></span><span>Usta/Kalfa</span></button><button type="button" id="m2" class="pt" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 3.5v17h17zM8 13v3.5h3.5zM4 8h2M4 12h1.5"/></svg></span><span>Mühendis</span></button></header>
+<header class="hd"><img class="logo" src="icon-192.png" alt=""><div><h1>Donatı Hesabım</h1><p>Şantiye için hızlı donatı hesabı</p></div><button type="button" id="m1" class="pt aj on" aria-pressed="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 16v-2a7.5 7.5 0 0 1 15 0v2M2.5 16h19v2.8h-19zM9.8 6.8V12M14.2 6.8V12M9.8 6.6a2.2 2.2 0 0 1 4.4 0"/></svg></span><span>Kalfa</span></button><button type="button" id="m2" class="pt" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 3.5v17h17zM8 13v3.5h3.5zM4 8h2M4 12h1.5"/></svg></span><span>Mühendis</span></button></header>
 <nav class="nv">
 <!-- Kiriş sekmesi (t2) kullanıcının isteğiyle kaldırıldı; p2 ve c2() duruyor, geri getirmek için buraya t2 düğmesi eklemek yeter.
 Ağırlık (t3) de aynı şekilde kaldırıldı; p3 ve c3() duruyor. Geri getirmek için düğmeyi koyun, SY listesine 3 ekleyin:
@@ -468,11 +472,15 @@ Ağırlık (t3) de aynı şekilde kaldırıldı; p3 ve c3() duruyor. Geri getirm
 </div>
 
 <div id="p8" class="hide">
+<div class="card"><p class="bh">İnşaatlarım</p>
+<div class="kt iw"><div id="ajg" class="ig"></div>
+<div id="aja" class="ia kt"><button type="button" id="aj1" class="yn" aria-label="İnşaat ekle">+ Ekle</button><button type="button" id="aj7" class="bt9 dz9">Düzenle</button><button type="button" id="aj8" class="bt9 sl9">Sil</button></div></div>
+<form id="ajf" class="ye sf hide"><input id="aji" type="text" aria-label="İnşaat ismi" placeholder="İnşaat ismi yazın" autocomplete="off" maxlength="40"><button type="submit" id="ajs">Ekle</button></form></div>
 <div class="at"><button type="button" id="ag" aria-label="Önceki gün">‹</button><div class="td"><div><button type="button" id="gs"></button><input type="date" id="ad8" aria-label="Tarih seç"></div><button type="button" id="as8"></button></div><button type="button" id="ai8" aria-label="Sonraki gün">›</button></div>
 <div id="ah" class="ah"></div><div id="al8" class="al8"></div><div id="ao" class="ao"></div>
 <button type="button" id="ae" class="ekle">+ Çalışan ekle</button>
 <form id="ye" class="ye hide"><input id="yi" type="text" placeholder="İsim" aria-label="Yeni çalışanın ismi" autocomplete="off" maxlength="40"><button type="submit">Ekle</button></form>
-<div class="sm">Günleri işaretlemek için isme, tüm ayda ise güne dokunun. Kaydet'e basınca bu telefonda saklanır. Ajandadaki isimler Puantaj'dan ayrıdır; Puantaj'daki "Ajandadan al" aynı isimli çalışanın günlerini getirir.</div>
+<div class="sm">Günleri işaretlemek için isme, tüm ayda ise güne dokunun. Kaydet'e basınca bu telefonda saklanır. Ajandadaki isimler Puantaj'dan ayrıdır; Puantaj'daki "Ajandadan al" aynı isimli çalışanın bütün inşaatlardaki günlerini toplayıp getirir.</div>
 </div>
 <div id="p7" class="hide">
 <div id="pw" class="pw"><div id="ps" class="ps"></div><div class="pm"><div id="pl"></div>
@@ -482,6 +490,10 @@ Ağırlık (t3) de aynı şekilde kaldırıldı; p3 ve c3() duruyor. Geri getirm
 </div>
 
 <div id="p9" class="hide">
+<div class="card"><p class="bh">İnşaatlarım</p>
+<div class="kt iw"><div id="in9" class="ig"></div>
+<div id="ia" class="ia kt"><button type="button" id="i9" class="yn" aria-label="İnşaat ekle">+ Ekle</button><button type="button" id="i7" class="bt9 dz9">Düzenle</button><button type="button" id="i8" class="bt9 sl9">Sil</button></div></div>
+<form id="nf" class="ye sf hide"><input id="ni" type="text" aria-label="İnşaat ismi" placeholder="İnşaat ismi yazın" autocomplete="off" maxlength="40"><button type="submit" id="ns">Ekle</button></form></div>
 <div id="kt" class="kt"></div>
 <div id="ks" class="ks"><button type="button" id="k7">‹ Sola al</button><button type="button" id="k8">Sağa al ›</button></div>
 <form id="kf" class="ye hide"><input id="ka" type="text" aria-label="Yeni katın adı" autocomplete="off" maxlength="30"><button type="submit">Ekle</button></form>
@@ -493,7 +505,7 @@ Ağırlık (t3) de aynı şekilde kaldırıldı; p3 ve c3() duruyor. Geri getirm
 <button type="button" id="bk" class="ak"></button>
 </div>
 <div class="card"><p class="bh" id="bh9"></p><div id="bl" class="dl"></div></div>
-<div class="card"><p class="bh">Genel toplam</p><div id="bg"></div></div>
+<div class="card"><p class="bh" id="bt8"></p><div id="bg"></div></div>
 <div class="sm">Eklediğiniz dökümler bu telefonda kendiliğinden saklanır. Toplamlar yazdığınız m³ değerlerinden hesaplanır.</div>
 </div>
 <div id="p10" class="hide">
@@ -809,17 +821,26 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    +'<div class="g">'+[['yv','Yevmiye','₺'],['gn','Gün',''],['ms','Mesai (saat)',''],['av','Avans','₺'],['as','Asgari','₺']].map(function(x){
     if(x[0]==='ms'||x[0]==='gn')return '<div><label>'+x[1]+'</label><div class="mz"><button type="button" class="'+x[0]+'e" aria-label="'+x[1]+' azalt">−</button><input class="'+x[0]+'" type="number" inputmode="decimal" min="0" placeholder="0" aria-label="'+x[1]+'"><button type="button" class="'+x[0]+'a" aria-label="'+x[1]+' artır">+</button></div></div>';
     return '<div><label>'+x[1]+'</label><div class="bx1'+(x[2]?' e':'')+'"><input class="'+x[0]+'" '+(PR[x[0]]?'type="text" inputmode="numeric" autocomplete="off"':'type="number" inputmode="decimal" min="0"')+' placeholder="0" aria-label="'+x[1]+'">'+(x[2]?'<i>'+x[2]+'</i>':'')+'</div></div>'}).join('')
-   +'</div><div class="dw"><button type="button" class="ds" aria-expanded="false"></button><div class="sc hide"></div><button type="button" class="da"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V6.5A2.5 2.5 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v3M4 14.500v3A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500v-3M12 8v8M8.800 13l3.200 3.200 3.200-3.200"/></svg><span></span></button></div><div class="al"><span></span><div><em>Alacak</em><b></b></div></div>';
+   +'</div><div class="dw"><button type="button" class="ds" aria-expanded="false"></button><div class="sc hide"></div><button type="button" class="da"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V6.5A2.5 2.5 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v3M4 14.500v3A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500v-3M12 8v8M8.800 13l3.200 3.200 3.200-3.200"/></svg><span></span></button></div><div class="al"><span></span><div><em>Alacak</em><b></b></div></div><div class="yr9 hide"></div>';
   var q=function(c){return r.querySelector('.'+c)},al=q('al'),kb=q('kb');
   var al1=function(c){return PR[c]?rakam(q(c).value):q(c).value.trim()};
   var ver=function(c,v){v=v||'';q(c).value=PR[c]&&v?nokta(String(Math.round(+v)||'')):v;if(PR[c])boy(q(c))};
+  // yr: Ajandadan al'ın inşaat dökümü {ay,l:[[inşaat,gün,mesai]]}; gün veya mesai elle değişip toplam tutmazsa gösterilmez, kaydedilmez
+  var yr=k&&k.yr||null,tutar=function(){if(!yr||!Array.isArray(yr.l))return false;var t=function(i){return yr.l.reduce(function(n,x){return n+x[i]},0)};return Math.abs(t(1)-(+q('gn').value||0))<1e-6&&Math.abs(t(2)-(+q('ms').value||0))<1e-6};
+  var dokum=function(y,hk,kes){
+   var e=q('yr9'),kal=hk,v=tutar();e.innerHTML='';e.classList.toggle('hide',!v);if(!v)return;
+   var yz=function(u,t,x){var n=document.createElement(t);n.textContent=x;u.appendChild(n)};
+   yz(e,'p','İnşaatlara göre hakediş ('+yr.ay+')');
+   yr.l.forEach(function(x,i){var n=document.createElement('div'),t=i===yr.l.length-1?kal:lira(y*x[1])+lira(y*x[2]/MS);kal-=t; // son satır kalanı alır ki toplam tutsun
+    yz(n,'span',x[0]+': '+[x[1]?para(x[1])+' gün':'',x[2]?para(x[2])+' saat mesai':''].filter(Boolean).join(' + '));yz(n,'b',tl(t));e.appendChild(n)});
+   if(kes)yz(e,'span','Avans ve asgari bu dökümden düşülmedi.')};
   var boy=function(e){e.style.fontSize=e.value.length>7?'13px':''};
   // Hakediş = yevmiye × (gün + mesai saati / 6); alacak = hakediş − avans − asgari (elle yazılan asgari ücret ödemesi)
   var hesap=function(){
    var y=+al1('yv')||0,g=+q('gn').value||0,m=+q('ms').value||0,av=+al1('av')||0,as=+al1('as')||0,gt=lira(y*g),mt=lira(y*m/MS),hk=gt+mt,t=hk-av-as; // kalemler tek tek yuvarlanır ki toplam elle de tutsun
    al.querySelector('b').textContent=tl(t);
    al.querySelector('span').innerHTML=para(g)+' gün = '+tl(gt)+'<br>'+para(m)+' saat mesai = '+tl(mt)+'<br>Hakediş '+tl(hk)+'<br>Avans '+tl(av)+'<br>Asgari '+tl(as);
-   al.classList.toggle('eksi',t<0);q('mse').disabled=m<=0;q('gne').disabled=g<=0};
+   dokum(y,hk,av||as);al.classList.toggle('eksi',t<0);q('mse').disabled=m<=0;q('gne').disabled=g<=0};
   [['ms','e',-1],['ms','a',1],['gn','e',-1],['gn','a',1]].forEach(function(x){q(x[0]+x[1]).onclick=function(){var i=q(x[0]);i.value=Math.max(0,(+i.value||0)+x[2])||'';i.dispatchEvent(new Event('input',{bubbles:true}))}});
   var durum=function(s){kb.textContent=s?'Kaydedildi ✓':'Kaydet';kb.classList.toggle('s',s)};
   if(k)ALAN.forEach(function(c){ver(c,k[c])});else{q('ad').value=ornek||'';ver('yv',YV);q('gn').value=1}
@@ -840,7 +861,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    else if(t.yok)da.textContent='Ajandada "'+ad+'" yok';
    else if(t.cok)da.textContent='Ajandada birden çok "'+ad+'" var';
    else if(!t.n)da.textContent=ajAy()+' ajandasında çalışma yok';
-   else{q('gn').value=t.g||'';q('ms').value=t.m||'';q('gn').dispatchEvent(new Event('input',{bubbles:true}));
+   else{var yl=t.yer.filter(function(x){return x[1]||x[2]});yr=yl.length>1?{ay:ajAy(),l:yl}:null;q('gn').value=t.g||'';q('ms').value=t.m||'';q('gn').dispatchEvent(new Event('input',{bubbles:true}));
     // Ajandada elle yazılan çalışma saati yevmiyeye çevrilmez; kutulara girmediği söylenir
     da.textContent='Alındı ✓ '+para(t.g)+' gün, '+para(t.m)+' saat mesai'+(t.s?'. Ayrıca '+para(t.s)+' çalışma saati var, eklenmedi':'');if(t.s)n=9000}
    sure=setTimeout(r.ayYaz,n)};
@@ -852,10 +873,10 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
   r.kaydet=function(){kb.onclick();return !dok};
   r.geri=function(){
    if(!kayitli&&list.children.length>1){ac=r.previousElementSibling||r.nextElementSibling;r.remove();sirala();return}
-   ALAN.forEach(function(c){ver(c,k?k[c]:c==='ad'?ornek:c==='yv'?YV:c==='gn'?1:'')});dok=false;hesap();durum(kayitli);sirala()};
+   ALAN.forEach(function(c){ver(c,k?k[c]:c==='ad'?ornek:c==='yv'?YV:c==='gn'?1:'')});yr=k&&k.yr||null;dok=false;hesap();durum(kayitli);sirala()};
   kb.onclick=function(){
    if(!q('ad').value.trim()){q('ad').focus();return}
-   var v={id:id};ALAN.forEach(function(c){v[c]=al1(c)});
+   var v={id:id};ALAN.forEach(function(c){v[c]=al1(c)});if(tutar())v.yr=yr;
    var a=oku(),i=a.findIndex(function(x){return x.id===id});
    if(i<0)a.push(v);else a[i]=v;
    if(yaz(a)){kayitli=true;k=v;dok=false;durum(true);sirala()}
@@ -879,7 +900,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  add.onclick=function(){sor(yeni)};
  function yeni(){var r=satir();ac=r;sirala();r.scrollIntoView({block:'center'});r.querySelector('.ad').focus({preventScroll:true})};
 })();
-// ===== Ajanda: Puantaj'dan tamamen ayrıdır. İşçiler 'dh_ajk' = [{id,ad}], günler 'dh_ajd' = {"2026-12-25":{işçiId:{ad,g,m,s}}}; g gün, m mesai saati, s elle yazılan çalışma saati (yevmiyeye çevrilmez) =====
+// ===== Ajanda: Puantaj'dan tamamen ayrıdır. İşçiler 'dh_ajk' = [{id,ad,i}] (i inşaat kimliği, yoksa '0' yani ilk inşaat), inşaatlar 'dh_ajs' = {s:seçili kimlik,l:[{id,ad}]} (Beton'dakilerden ayrı), günler 'dh_ajd' = {"2026-12-25":{işçiId:{ad,g,m,s}}}; g gün, m mesai saati, s elle yazılan çalışma saati (yevmiyeye çevrilmez) =====
 (function(){
  var KEY='dh_ajd',KIS='dh_ajk',AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
   GN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],KG=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
@@ -889,6 +910,9 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  var yaz=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Kaydedilemedi: telefonun depolama alanına yazılamıyor.');return false}};
  var oku=function(){var a=al(KEY);return a&&typeof a==='object'&&!Array.isArray(a)?a:{}};
  var koy=function(a){for(var k in a)if(!Object.keys(a[k]).length)delete a[k];return yaz(KEY,a)};
+ var insaat=function(){var x=al('dh_ajs');if(!x||!Array.isArray(x.l)||!x.l.length)x={s:'0',l:[{id:'0',ad:'1. inşaat'}]};
+  if(!x.l.some(function(y){return y.id===x.s}))x.s=x.l[0].id;return x};
+ var yer=function(k){return k.i||'0'},burada=function(){var s=insaat().s;return isciler().filter(function(k){return yer(k)===s})};
  // İlk açılışta eski ortak listedeki işçiler bir kez kopyalanır; sonrasında iki liste birbirini etkilemez
  var isciler=function(){
   var l=al(KIS);if(Array.isArray(l))return l;
@@ -902,14 +926,19 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  var kay=function(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)},gad=function(d){return d.getDate()+' '+AY[d.getMonth()]};
  var calis=function(x){return x&&(x.g||x.m||x.s)},yz=function(x){return x.toLocaleString('tr-TR',{maximumFractionDigits:2})};
  var acik=function(x){return [x.g===.5?'Yarım gün':x.g===1?'Tam gün':x.g?yz(x.g)+' gün':'',x.s?yz(x.s)+' saat':'',x.m?yz(x.m)+' saat mesai':''].filter(Boolean).join(' + ')};
- // Puantaj'daki "Ajandadan al": en son bakılan ay (açılışta içinde bulunulan ay). İki liste ayrı olduğundan çalışan isminden bulunur;
- // aynı isimden birkaç tane varsa yalnız kimliği de tutan alınır, yoksa hiçbiri
- var bul=function(id,ad){var kc=function(x){return String(x).trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')},l=isciler().filter(function(x){return ad&&kc(x.ad)===kc(ad)}),e=l.filter(function(x){return x.id===id});return e.length?e:l};
- window.ajKim=function(id,ad){var l=bul(id,ad);return l.length===1?l[0].id:''};
+ // Puantaj'daki "Ajandadan al": en son bakılan ay (açılışta içinde bulunulan ay). İki liste ayrı olduğundan çalışan isminden bulunur, her inşaattan
+ // birer kişi alınıp toplanır; aynı inşaatta aynı isimden birkaç tane varsa yalnız kimliği de tutan alınır, yoksa hiçbiri (cok)
+ var bul=function(id,ad){var kc=function(x){return String(x).trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')},g={},r={l:[],cok:false};
+  isciler().forEach(function(x){if(ad&&kc(x.ad)===kc(ad))(g[yer(x)]=g[yer(x)]||[]).push(x)});
+  Object.keys(g).forEach(function(y){var e=g[y].filter(function(x){return x.id===id}),l=e.length?e:g[y];if(l.length>1)r.cok=true;else r.l.push(l[0])});
+  return r};
+ window.ajKim=function(id,ad){var r=bul(id,ad);return r.cok?[]:r.l.map(function(x){return x.id})};
  window.ajAy=function(){return AY[bak[1]]+' '+bak[0]};
  window.ajTop=function(id,ad){
-  var l=bul(id,ad),a=oku(),on=bak[0]+'-'+iki(bak[1]+1)+'-',t={n:0,g:0,m:0,s:0,yok:!l.length,cok:l.length>1};
-  if(l.length===1)for(var k in a){var x=k.indexOf(on)===0&&a[k][l[0].id];if(x&&calis(x)){t.n++;t.g+=x.g||0;t.m+=x.m||0;t.s+=x.s||0}}
+  var r=bul(id,ad),a=oku(),on=bak[0]+'-'+iki(bak[1]+1)+'-',t={n:0,g:0,m:0,s:0,yer:[],yok:!r.cok&&!r.l.length,cok:r.cok},ins=insaat().l;
+  if(!r.cok)r.l.forEach(function(k){
+   var n=0,g=0,m=0;for(var d in a){var x=d.indexOf(on)===0&&a[d][k.id];if(x&&calis(x)){n++;g+=x.g||0;m+=x.m||0;t.s+=x.s||0}}
+   t.n+=n;t.g+=g;t.m+=m;if(n)t.yer.push([(ins.filter(function(y){return y.id===yer(k)})[0]||{ad:''}).ad,g,m])});
   return t};
  // Yıl ve ay seçimi: yıl oklarla, ay düğmeyle; yeşil nokta = o işçinin o ay çalışması var. Düğmeye yine basınca kapanır
  function kapatSec(p,dg){p.classList.add('hide');dg.setAttribute('aria-expanded',false)}
@@ -918,17 +947,17 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
   var y=yil,yon=function(o){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+o+'"/></svg>'};
   p.innerHTML='<div class="yl"><button type="button" aria-label="Önceki yıl">'+yon('M14.5 5.5 8 12l6.5 6.5')+'</button><b aria-live="polite"></b><button type="button" aria-label="Sonraki yıl">'+yon('M9.5 5.5 16 12l-6.5 6.5')+'</button></div><div class="am"></div>';
   var k=p.querySelector('.am'),ciz1=function(){
-   var a=oku(),id=kim();p.querySelector('.yl b').textContent=y;k.innerHTML='';
-   AY.forEach(function(x,i){var b=document.createElement('button'),on=y+'-'+iki(i+1)+'-',va=Object.keys(a).some(function(g){return g.indexOf(on)===0&&a[g][id]&&calis(a[g][id])}),se=y===yil&&i===ay;
+   var a=oku(),id=[].concat(kim());p.querySelector('.yl b').textContent=y;k.innerHTML='';
+   AY.forEach(function(x,i){var b=document.createElement('button'),on=y+'-'+iki(i+1)+'-',va=Object.keys(a).some(function(g){return g.indexOf(on)===0&&id.some(function(x){return calis(a[g][x])})}),se=y===yil&&i===ay;
     b.type='button';b.textContent=x;b.className=(se?'on ':'')+(va?'va':'');b.setAttribute('aria-pressed',se);if(va)b.setAttribute('aria-label',x+', çalışma var');
     b.onclick=function(){kapatSec(p,dg);sec(y,i);dg.focus({preventScroll:true})};k.appendChild(b)})};
   [-1,1].forEach(function(n,i){p.querySelectorAll('.yl button')[i].onclick=function(){y+=n;ciz1()}});
   ciz1();p.classList.remove('hide');dg.setAttribute('aria-expanded',true)}
  window.ajSec=function(p,dg,kim){secici(p,dg,kim,bak[0],bak[1],function(y,m){bak=[y,m];pntAy()})};
  function hafta(){
-  var a=oku(),h=$('ah'),bas=kay(gun,-((gun.getDay()+6)%7)),bu=an(new Date());h.innerHTML='';
+  var a=oku(),l=burada(),h=$('ah'),bas=kay(gun,-((gun.getDay()+6)%7)),bu=an(new Date());h.innerHTML='';
   for(var i=0;i<7;i++)(function(d){
-   var b=document.createElement('button'),k=an(d),va=a[k]&&Object.keys(a[k]).some(function(x){return calis(a[k][x])});
+   var b=document.createElement('button'),k=an(d),va=a[k]&&l.some(function(x){return calis(a[k][x.id])});
    b.type='button';b.innerHTML=KG[d.getDay()]+'<b>'+d.getDate()+'</b>';
    b.className=(k===an(gun)?'on ':'')+(k===bu?'bu ':'')+(va?'va':'');
    b.setAttribute('aria-label',gad(d)+' '+GN[d.getDay()]+(va?', kayıt var':''));b.setAttribute('aria-pressed',k===an(gun));
@@ -936,7 +965,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  }
  // İşçiler satır satır. Satıra dokununca yalnız seçili günün işaretleme alanı açılır; Kaydet'e basınca kaydedilir
  function ciz(){
-  var kutu=$('al8'),l=isciler();
+  var kutu=$('al8'),l=burada();insaatlar();
   var se=function(e,ust,alt,on){e.innerHTML='<b>'+ust+'</b>'+alt;e.className=on?'on':'';e.setAttribute('aria-pressed',on)};
   se($('gs'),gad(gun)+' '+gun.getFullYear(),GN[gun.getDay()],!ayli);se($('as8'),AY[gun.getMonth()]+' Ayı','Tüm ay',ayli);
   $('ad8').value=an(gun);$('ad8').classList.toggle('hide',ayli);$('ah').classList.toggle('hide',ayli);
@@ -950,7 +979,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
    b.querySelector('b').textContent=k.ad;kutu.appendChild(b);
    b.onclick=function(){sor(function(){acikId=ac?null:k.id;ciz();odakla(k.id)})};
    b.kid=k.id;if(ac)kutu.appendChild(isaret(k))});
-  if(!l.length)kutu.innerHTML='<div class="sm" style="margin:0;padding:18px 14px;text-align:center;font-size:14px">Ajandada çalışan yok. Aşağıdan ekleyin.</div>';
+  if(!l.length)kutu.innerHTML='<div class="sm" style="margin:0;padding:18px 14px;text-align:center;font-size:14px">Bu inşaatta çalışan yok. Aşağıdan ekleyin.</div>';
   $('ao').classList.toggle('hide',!l.length);durum();
  }
  // Tüm ay: her işçinin toplamı ve günleri. Güne dokununca o gün seçilir, işaretleme alanı işçinin altında açılır; isme dokununca cetvel açılır
@@ -1092,17 +1121,36 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
  $('ye').onsubmit=function(e){
   e.preventDefault();var ad=$('yi').value.trim();if(!ad){$('yi').focus();return}
   sor(function(){
-   var l=isciler();l.push({id:'a'+Date.now()+'-'+(say++),ad:ad});if(!yaz(KIS,l))return;
+   var l=isciler();l.push({id:'a'+Date.now()+'-'+(say++),ad:ad,i:insaat().s});if(!yaz(KIS,l))return;
    $('yi').value='';form(false);ciz()})};
+ // İnşaat düğmeleri; yeniI: isim kutusu yeni inşaat için mi, düzeltme için mi açık
+ var yeniI=false,isimKutu=function(ac,ad){$('ajf').classList.toggle('hide',!ac);$('aja').classList.toggle('hide',ac);if(ac){$('aji').value=ad;$('ajs').textContent=yeniI?'Ekle':'Kaydet';$('aji').focus();$('aji').select()}};
+ function insaatlar(){
+  var x=insaat(),g=$('ajg'),se=x.l.filter(function(y){return y.id===x.s})[0];g.innerHTML='';
+  x.l.forEach(function(y){var b=document.createElement('button');b.type='button';b.textContent=y.ad;b.className=y===se?'on':'';b.setAttribute('aria-pressed',y===se);
+   b.onclick=function(){isimKutu(false);if(y!==se)sor(function(){x.s=y.id;if(!yaz('dh_ajs',x))return;acikId=null;form(false);ciz()})};g.appendChild(b)});
+  $('aj7').setAttribute('aria-label',se.ad+' ismini düzenle');$('aj8').setAttribute('aria-label',se.ad+' inşaatını sil');$('aj8').classList.toggle('hide',x.l.length<2)}
+ var secili=function(){var x=insaat();return x.l.filter(function(y){return y.id===x.s})[0]};
+ $('aj1').onclick=function(){yeniI=true;isimKutu(true,'')};
+ $('aj7').onclick=function(){yeniI=false;isimKutu(true,secili().ad)};
+ $('ajf').onsubmit=function(e){e.preventDefault();var ad=$('aji').value.trim();if(!ad){$('aji').focus();return}
+  sor(function(){var x=insaat();
+   if(yeniI){x.s='i'+Date.now();x.l.push({id:x.s,ad:ad})}else x.l.forEach(function(y){if(y.id===x.s)y.ad=ad});
+   if(!yaz('dh_ajs',x))return;if(yeniI){acikId=null;form(false)}isimKutu(false);ciz()})};
+ $('aj8').onclick=function(){var se=secili();
+  pntPencere(se.ad+' silinsin mi?','Ajandada bu inşaattaki çalışanlar ve bütün günleri silinir. Beton ve Puantaj etkilenmez. Bu işlem geri alınamaz.',[['sl','Evet, sil',function(){
+   var x=insaat(),kim=burada(),l=isciler().filter(function(k){return yer(k)!==se.id}),a=oku();
+   if(!yaz(KIS,l))return;for(var g in a)kim.forEach(function(k){delete a[g][k.id]});koy(a);
+   var i=x.l.findIndex(function(y){return y.id===se.id});x.l.splice(i,1);x.s=x.l[Math.max(0,i-1)].id;yaz('dh_ajs',x);acikId=null;ciz()}]],'.vz')};
  // Sekme her açılışta bugünü gösterir
- window.ajAc=function(){form(false);ayli=false;gun=kay(new Date(),0);bak=[gun.getFullYear(),gun.getMonth()];ciz()};
+ window.ajAc=function(){form(false);isimKutu(false);ayli=false;gun=kay(new Date(),0);bak=[gun.getFullYear(),gun.getMonth()];ciz()};
 })();
 // Virgüllü/noktalı yazılan sayı; boş veya geçersizse NaN
 var sayi=function(t){t=String(t).trim().replace(/\s/g,'').replace('−','-').replace(',','.');return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?+t:NaN};
 var yz2=function(x){return (Math.round((x+(x<0?-1e-9:1e-9))*100)/100+0).toLocaleString('tr-TR',{maximumFractionDigits:2})};
-// ===== Beton: kat kat dökülen beton, localStorage 'dh_btn' = [{ad,l:[{t,v,d,ad}]}]; v m³, d döküm tarihi "2027-01-01", ad yalnız elle yazılan elemanda (t 'elle') =====
+// ===== Beton: kat kat dökülen beton, localStorage 'dh_bts' = {s:seçili,l:[{ad:inşaat,k:[{ad:kat,l:[{t,v,d,ad}]}]}]}; v m³, d döküm tarihi "2027-01-01", ad yalnız elle yazılan elemanda (t 'elle') =====
 (function(){
- var KEY='dh_btn',sec=0;
+ var KEY='dh_bts',sec=0;
  // Ölçüler yalnız ilk denemelerde ölçüyle eklenmiş kayıtları ({t,o,n}) göstermek için duruyor: [yazı, birim, metreye çeviren katsayı]
  var T={
   grobeton:['Grobeton',[['En','m',1],['Boy','m',1],['Kalınlık','cm',.01]]],
@@ -1117,9 +1165,17 @@ var yz2=function(x){return (Math.round((x+(x<0?-1e-9:1e-9))*100)/100+0).toLocale
   SE=function(ad){return temelMi(ad)?['grobeton','temel','elle']:['kolon','perde','kolon+perde','doseme','kolon+doseme','elle']},
   adi=function(k){return k==='elle'?'+ Elle eleman yaz':k.split('+').map(function(t){return T[t][0]}).join(' + ')},
   isim=function(x){return x.t==='elle'?x.ad:adi(x.t)};
- var oku=function(){try{var a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a)&&a.length)return a}catch(e){}
-  return ['Temel','Zemin kat','1. kat'].map(function(x){return {ad:x,l:[]}})};
- var yaz=function(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){alert('Kaydedilemedi: telefonun depolama alanına yazılamıyor.');return false}};
+ var bos=function(){return ['Temel','Zemin kat','1. kat'].map(function(x){return {ad:x,l:[]}})},dizi=function(a){return Array.isArray(a)&&a.length};
+ // Bütün inşaatlar. Tek inşaatlı eski kayıt ('dh_btn' = kat listesi) ilk inşaat olarak alınır, eskisi silinmez
+ var depo=function(){var x=null,e=null;
+  try{x=JSON.parse(localStorage.getItem(KEY))}catch(h){}
+  if(x&&dizi(x.l)){if(!x.l[x.s])x.s=0;return x}
+  try{e=JSON.parse(localStorage.getItem('dh_btn'))}catch(h){}
+  return {s:0,l:[{ad:'1. inşaat',k:dizi(e)?e:bos()}]}};
+ var koy=function(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch(e){alert('Kaydedilemedi: telefonun depolama alanına yazılamıyor.');return false}};
+ // Seçili inşaatın katları
+ var oku=function(){var x=depo(),k=x.l[x.s].k;return dizi(k)?k:bos()};
+ var yaz=function(a){var x=depo();x.l[x.s].k=a;return koy(x)};
  var hac=function(x){return x.v!==undefined?x.v:T[x.t][1].reduce(function(v,o,i){return v*x.o[i]*o[2]},1)*x.n};
  var top=function(l){return l.reduce(function(v,x){return v+hac(x)},0)},m3=function(x){return yz2(x)+' m³'};
  var ek=function(p,tag,yazi,sinif){var e=document.createElement(tag);if(sinif)e.className=sinif;if(yazi!==undefined)e.textContent=yazi;p.appendChild(e);return e};
@@ -1137,9 +1193,26 @@ var yz2=function(x){return (Math.round((x+(x<0?-1e-9:1e-9))*100)/100+0).toLocale
  function secenek(ad){
   var l=SE(ad),e=$('be'),v=e.value;if(liste===l.join())return;
   liste=l.join();e.innerHTML='';l.forEach(function(k){ek(e,'option',adi(k)).value=k});e.value=l.indexOf(v)<0?l[0]:v;canli()}
+ // İnşaat düğmeleri; yeni: isim kutusu yeni inşaat için mi, düzeltme için mi açık
+ var yeni=false;
+ function kutu(ad,y){yeni=y;$('ni').value=ad;$('ns').textContent=y?'Ekle':'Kaydet';$('nf').classList.remove('hide');$('ia').classList.add('hide');$('ni').focus();$('ni').select()}
+ function kapat(){$('nf').classList.add('hide');$('ia').classList.remove('hide');$('kf').classList.add('hide')}
+ function insaat(){
+  var x=depo(),g=$('in9');g.innerHTML='';
+  x.l.forEach(function(y,i){var b=ek(g,'button',y.ad,i===x.s?'on':'');b.type='button';b.setAttribute('aria-pressed',i===x.s);
+   b.onclick=function(){kapat();if(i===x.s)return;x.s=i;if(!koy(x))return;sec=0;ciz()}});
+  $('i7').setAttribute('aria-label',x.l[x.s].ad+' ismini düzenle');$('i8').setAttribute('aria-label',x.l[x.s].ad+' inşaatını sil');
+  $('i7').onclick=function(){kutu(x.l[x.s].ad,false)};
+  $('i8').classList.toggle('hide',x.l.length<2);
+  $('i8').onclick=function(){pntPencere(x.l[x.s].ad+' silinsin mi?','Bu inşaatın bütün katları ve beton dökümleri silinir. Bu işlem geri alınamaz.',[['sl','Evet, sil',function(){x.l.splice(x.s,1);x.s=Math.max(0,x.s-1);if(koy(x)){sec=0;kapat();ciz()}}]],'.vz')};
+  $('bt8').textContent=x.l[x.s].ad+' genel toplam'}
+ $('i9').onclick=function(){kutu('',true)};
+ $('nf').onsubmit=function(e){e.preventDefault();var ad=$('ni').value.trim(),x=depo();if(!ad){$('ni').focus();return}
+  if(yeni){x.l.push({ad:ad,k:bos()});x.s=x.l.length-1}else x.l[x.s].ad=ad;
+  if(!koy(x))return;if(yeni)sec=0;kapat();ciz()};
  function ciz(){
   var a=oku(),k;if(sec>=a.length)sec=a.length-1;k=a[sec];
-  $('kt').innerHTML='';
+  insaat();$('kt').innerHTML='';
   a.forEach(function(x,i){var b=ek($('kt'),'button',x.ad,i===sec?'on':'');b.type='button';b.setAttribute('aria-pressed',i===sec);b.onclick=function(){sec=i;ciz()}});
   var y=ek($('kt'),'button','+ Kat ekle','yn');y.type='button';y.onclick=function(){
    // Sıradaki kat adı önerilir, elle değiştirilebilir
@@ -1201,7 +1274,7 @@ function kotSayfa(P,KEY,A){
   if(A.oturum)return;
   q('.tz9').innerHTML='';
   v.tz.forEach(function(x,i){var c=document.createElement('div'),id=P+'tz'+i;
-   c.innerHTML='<label for="'+id+'">TZK '+(i+1)+'</label><div class="kb9"><button type="button" aria-label="TZK '+(i+1)+' işaretini değiştir">±</button><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>';
+   c.innerHTML='<label for="'+id+'">TZK '+(i+1)+'</label><div class="kb9"><button type="button" aria-label="TZK '+(i+1)+' işaretini değiştir">±</button><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off"></div>';
    var e=c.querySelector('input');e.value=x;e.oninput=function(){v.tz[i]=e.value;hesap()};c.querySelector('button').onclick=function(){isaret(e)};q('.tz9').appendChild(c)});
   q('.ss9').classList.toggle('hide',v.tz.length<=4)}
  function hesap(){
