@@ -20,7 +20,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0d1117;--card:#151a22;--tx:#eef1f5;--mu:#8b94a3;--ac:#eef1f5;--ok:#4ade80;--no:#f87171;--bd:#242c38;--okbg:#10281a;--nobg:#2b1416}
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 /* Uygulama hissi: yakınlaştırma yok, yana kayma yok, kenar esnemesi yok, sadece aşağı-yukarı kaydırma */
-html,body{touch-action:pan-y;overscroll-behavior:none;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Yalnız html: body'ye de verilirse body ayrı kaydırma alanı olur ve yeni Android Chrome'da sayfa hiç kaymaz */
+html{overscroll-behavior:none;overflow-x:hidden}
 body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 button,label,.tabs,.hd{-webkit-user-select:none;user-select:none}
 *{box-sizing:border-box}
